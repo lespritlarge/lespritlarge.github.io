@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-01T13:02:49.414Z",
+  "mis_a_jour": "2026-12-01T13:15:28.014Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -19,6 +19,30 @@
       "couverture": "https://couverture.geobib.fr/api/v1/9782490356652/large",
       "citation": "Un joli livre, délicat, illustré. Le destin d'une danseuse étoile.",
       "libraire": "Nadine"
+    },
+    "3": {
+      "ean": "9782488557306",
+      "titre": "UNE SAISON À TÉHÉRAN",
+      "auteur": "Lucie Azéma",
+      "couverture": "https://couverture.geobib.fr/api/v1/9782488557306/large",
+      "citation": "Un destin de femme, un coup de foudre pour un lieu. Lucie Azema retourne plusieurs fois en Iran, pour y vivre, y travailler et elle nous confie son amour pour ce pays",
+      "libraire": "Nadine"
+    },
+    "4": {
+      "ean": "9791035210090",
+      "titre": "LE GOÛT DU FEU",
+      "auteur": "Séraphine Menu",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9791035210090-1793195872531.png",
+      "citation": "Roman jeunesse à partir de 15 ans mais que les adultes peuvent lire avec plaisir... Le seul risque que vous prenez en offrant ce livre, c'est qu'il donne envie de voyager. ",
+      "libraire": "Nadine"
+    },
+    "5": {
+      "ean": "9782378883577",
+      "titre": "LE LOUP ET LA GRANDE NUIT DE NOËL",
+      "auteur": "Staal Shakti",
+      "couverture": "https://couverture.geobib.fr/api/v1/9782378883577/large",
+      "citation": "Le Père Noël cherche un nouveau renne pour tirer son traineau... qui va t il choisir ? C'est drôle et poétique, à partir de 4 ans",
+      "libraire": ""
     }
   }
 }
