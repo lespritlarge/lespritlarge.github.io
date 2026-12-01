@@ -1,1 +1,16 @@
-{"actif":true,"annee":2026,"jours":{}}
+{
+  "actif": true,
+  "annee": 2026,
+  "libraire_defaut": "",
+  "mis_a_jour": "2026-12-01T10:28:50.374Z",
+  "jours": {
+    "1": {
+      "ean": "9782808211604",
+      "titre": "LE LIEN",
+      "auteur": "Filippi, Yvan Gaspard",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782808211604-1793281620308.png",
+      "citation": "Une bd fantastique qui sait nous emmener en quelques (magnifiques) pages dans ce monde imaginaire!",
+      "libraire": "Aurélien"
+    }
+  }
+}
