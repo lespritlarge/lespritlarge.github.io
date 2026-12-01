@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendrier de l'Avent — Librairie L'Esprit Large</title>
+  <meta name="description" content="Un coup de cœur de la librairie à découvrir chaque jour de décembre : le calendrier de l'Avent de L'Esprit Large, à Guérande." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Lora:ital@0;1&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream:#f2f0ef; --warm-white:#f7f5f4;
+      --wood:#8b2e2e; --wood-dark:#5c1a1a; --wood-light:#b86060;
+      --ink:#1e1e1e; --ink-soft:#5a4a4a; --parchment:#ebe8e8;
+      --gold:#d9b25f; --night:#2a0d0d;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Lora',serif; background:var(--night); color:var(--ink); min-height:100vh; }
+
+    nav { position:sticky; top:0; z-index:100; background:var(--wood-dark); display:flex; align-items:center; justify-content:space-between; padding:.7rem 2.5rem; box-shadow:0 2px 12px rgba(0,0,0,.3); }
+    .nav-logo { display:flex; align-items:center; gap:.55rem; text-decoration:none; }
+    .nav-logo img { width:40px; height:40px; object-fit:contain; }
+    .nav-logo-text { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:800; color:#f2f0ef; }
+    .nav-logo-text em { color:#b86060; font-style:italic; }
+    .nav-links { display:flex; list-style:none; }
+    .nav-links a { font-family:'Raleway',sans-serif; font-size:.72rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:rgba(242,240,239,.72); text-decoration:none; padding:.45rem .75rem; border-radius:3px; }
+    .nav-links a:hover { color:#f2f0ef; background:rgba(255,255,255,.08); }
+    .nav-links a.nav-active { color:#f2f0ef; background:rgba(255,255,255,.15); font-weight:700; }
+    @media(max-width:800px){ .nav-links{display:none;} nav{padding:.7rem 1.2rem;} }
+
+    .ciel { position:relative; overflow:hidden; background:radial-gradient(ellipse at top, #5c1a1a 0%, #2a0d0d 70%); padding:3rem 1.5rem 4rem; }
+    .flocons { position:absolute; inset:0; pointer-events:none; }
+    .flocon { position:absolute; top:-10px; color:#fff; opacity:.75; animation:chute linear infinite; user-select:none; }
+    @keyframes chute { to { transform:translateY(110vh) translateX(30px); } }
+    @media (prefers-reduced-motion: reduce) { .flocon { animation:none; display:none; } .case.aujourdhui { animation:none !important; } }
+
+    .entete { position:relative; text-align:center; color:var(--cream); margin-bottom:2.2rem; }
+    .entete .etiq { font-family:'Raleway',sans-serif; font-size:.7rem; font-weight:700; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); margin-bottom:.7rem; }
+    .entete h1 { font-family:'Playfair Display',serif; font-style:italic; font-weight:900; font-size:clamp(2rem,6vw,3.6rem); line-height:1.1; }
+    .entete p { font-style:italic; color:rgba(242,240,239,.72); max-width:560px; margin:.9rem auto 0; line-height:1.6; font-size:.95rem; }
+    #statut { position:relative; text-align:center; font-family:'Raleway',sans-serif; font-weight:700; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-bottom:1.6rem; min-height:1.2em; }
+
+    .grille { position:relative; max-width:900px; margin:0 auto; display:grid; grid-template-columns:repeat(6,1fr); gap:.9rem; }
+    @media(max-width:760px){ .grille { grid-template-columns:repeat(4,1fr); gap:.65rem; } }
+    @media(max-width:420px){ .grille { grid-template-columns:repeat(3,1fr); } }
+
+    .case { position:relative; aspect-ratio:3/4; border:none; border-radius:8px; cursor:pointer; padding:0; overflow:hidden; font-family:'Playfair Display',serif; color:var(--cream);
+      background:linear-gradient(155deg,var(--wood) 0%,var(--wood-dark) 100%); box-shadow:0 4px 14px rgba(0,0,0,.35), inset 0 0 0 2px rgba(217,178,95,.45); transition:transform .2s, box-shadow .2s; }
+    .case:hover { transform:translateY(-3px) rotate(-1deg); }
+    .case:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+    .case .num { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:clamp(1.6rem,5vw,2.6rem); font-weight:900; font-style:italic; text-shadow:0 2px 6px rgba(0,0,0,.4); }
+    .case::before { content:''; position:absolute; left:0; right:0; top:50%; height:2px; background:rgba(217,178,95,.35); }
+    .case.verrouille { background:linear-gradient(155deg,#4a1b1b,#2e1010); box-shadow:0 3px 10px rgba(0,0,0,.35), inset 0 0 0 2px rgba(217,178,95,.18); color:rgba(242,240,239,.55); }
+    .case.verrouille .num::after { content:'🔒'; position:absolute; bottom:.5rem; font-size:.8rem; font-style:normal; opacity:.7; }
+    .case.verrouille:hover { transform:none; }
+    .case.tremble { animation:tremble .45s; }
+    @keyframes tremble { 20%,60% { transform:translateX(-5px); } 40%,80% { transform:translateX(5px); } }
+    .case.aujourdhui { box-shadow:0 0 0 3px var(--gold), 0 0 26px rgba(217,178,95,.7); animation:pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 50% { box-shadow:0 0 0 3px var(--gold), 0 0 40px rgba(217,178,95,.95); } }
+    .case.ouvert { background:var(--parchment); box-shadow:0 3px 10px rgba(0,0,0,.35); color:var(--wood-dark); }
+    .case.ouvert::before { display:none; }
+    .case.ouvert img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .case.ouvert .num { background:linear-gradient(transparent 55%, rgba(0,0,0,.55)); align-items:flex-end; justify-content:flex-start; padding:.35rem .5rem; font-size:1rem; color:#fff; }
+    .case.ouvert.sans-couv .num { background:none; align-items:center; justify-content:center; font-size:1.8rem; color:var(--wood-dark); }
+
+    .fond { display:none; position:fixed; inset:0; z-index:300; background:rgba(20,5,5,.78); align-items:center; justify-content:center; padding:1rem; overflow-y:auto; }
+    .fond.ouvert { display:flex; }
+    .carte { background:var(--warm-white); border-radius:10px; max-width:560px; width:100%; display:flex; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.6); animation:entree .35s cubic-bezier(.34,1.56,.64,1); position:relative; }
+    @keyframes entree { from { transform:scale(.7) rotate(-3deg); opacity:0; } }
+    .carte .couv { flex:0 0 42%; background:var(--parchment); display:flex; align-items:center; justify-content:center; font-size:3rem; }
+    .carte .couv img { width:100%; height:100%; object-fit:cover; display:block; }
+    .carte .texte { padding:1.5rem 1.4rem; display:flex; flex-direction:column; gap:.5rem; }
+    .jour-etiq { font-family:'Raleway',sans-serif; font-size:.65rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--wood); }
+    .carte h2 { font-family:'Playfair Display',serif; font-size:1.35rem; line-height:1.25; color:var(--ink); }
+    .carte .auteur { font-style:italic; color:var(--ink-soft); font-size:.9rem; }
+    .carte .citation { font-style:italic; color:var(--ink-soft); font-size:.9rem; line-height:1.65; border-top:1px solid var(--parchment); padding-top:.7rem; margin-top:.3rem; white-space:pre-wrap; }
+    .carte .libraire { font-family:'Raleway',sans-serif; font-size:.65rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--wood); }
+    .carte .actions { margin-top:auto; padding-top:.8rem; display:flex; gap:.5rem; flex-wrap:wrap; }
+    .btn { font-family:'Raleway',sans-serif; font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; padding:.6rem 1rem; border-radius:3px; border:1.5px solid var(--wood); cursor:pointer; }
+    .btn-plein { background:var(--wood); color:#fff; }
+    .btn-vide { background:none; color:var(--wood); }
+    .fermer { position:absolute; top:.4rem; right:.6rem; background:none; border:none; font-size:1.6rem; line-height:1; cursor:pointer; color:var(--ink-soft); z-index:2; }
+    @media(max-width:520px){ .carte { flex-direction:column; } .carte .couv { flex:none; height:240px; } }
+
+    .pied { position:relative; text-align:center; margin-top:2.5rem; }
+    .pied a { font-family:'Raleway',sans-serif; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); text-decoration:none; }
+    .vide { position:relative; text-align:center; color:var(--cream); font-style:italic; padding:3rem 1rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="https://esprit-large.com/">
+    <img src="images/logo.png" alt="L'Esprit Large" onerror="this.style.display='none'" />
+    <span class="nav-logo-text">L'<em>Esprit</em> Large</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="https://esprit-large.com/catalogue.html">Catalogue</a></li>
+    <li><a href="https://esprit-large.com/coups.html">❤️ Coups de cœur</a></li>
+    <li><a href="https://esprit-large.com/evenements.html">Événements</a></li>
+    <li><a href="https://esprit-large.com/blog.html">Blog</a></li>
+    <li><a class="nav-active" href="https://esprit-large.com/avent.html">🎄 Avent</a></li>
+    <li><a href="https://esprit-large.com/a-propos.html">À propos</a></li>
+  </ul>
+</nav>
+
+<div class="ciel">
+  <div class="flocons" id="flocons" aria-hidden="true"></div>
+  <div class="entete">
+    <div class="etiq">Décembre · Librairie L'Esprit Large</div>
+    <h1>Le calendrier de l'Avent</h1>
+    <p>Chaque jour, une nouvelle case s'ouvre sur un coup de cœur de l'équipe. Revenez demain pour la suivante !</p>
+  </div>
+  <div id="statut" role="status"></div>
+  <div class="grille" id="grille"></div>
+  <div class="pied"><a href="https://esprit-large.com/coups.html">❤️ Tous nos coups de cœur →</a></div>
+</div>
+
+<div class="fond" id="fond" onclick="if(event.target===this)fermer()">
+  <div class="carte" role="dialog" aria-modal="true" aria-labelledby="mTitre">
+    <button class="fermer" onclick="fermer()" aria-label="Fermer">×</button>
+    <div class="couv" id="mCouv"></div>
+    <div class="texte">
+      <div class="jour-etiq" id="mJour"></div>
+      <h2 id="mTitre"></h2>
+      <div class="auteur" id="mAuteur"></div>
+      <div class="citation" id="mCitation"></div>
+      <div class="libraire" id="mLibraire"></div>
+      <div class="actions">
+        <a class="btn btn-plein" id="mCata" href="#">Voir au catalogue</a>
+        <button class="btn btn-vide" onclick="fermer()">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var RAW = 'https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/';
+var NB_JOURS = 24;
+var MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+var data = { jours: {} }, ouverts = {}, annee;
+
+/* Date du jour. Pour tester : avent.html?date=2026-12-10 */
+function aujourdhui() {
+  try {
+    var p = new URLSearchParams(location.search).get('date');
+    if (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) { var a = p.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
+  } catch (e) {}
+  return new Date();
+}
+var auj = aujourdhui();
+
+/* Dernier jour ouvrable : 0 avant décembre, jour du mois en décembre, 24 après */
+function jourMax() {
+  var a = annee || auj.getFullYear();
+  var debut = new Date(a, 11, 1), fin = new Date(a, 11, 24);
+  var j0 = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate());
+  if (j0 < debut) return 0;
+  if (j0 >= fin) return NB_JOURS;
+  return j0.getDate();
+}
+
+function lire() { try { return JSON.parse(localStorage.getItem('el_avent_' + annee) || '{}'); } catch (e) { return {}; } }
+function ecrire() { try { localStorage.setItem('el_avent_' + annee, JSON.stringify(ouverts)); } catch (e) {} }
+
+/* Ordre « mélangé » mais identique pour tout le monde */
+function ordre() {
+  var t = [], s = 2026;
+  for (var i = 1; i <= NB_JOURS; i++) t.push(i);
+  function rnd() { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }
+  for (var k = t.length - 1; k > 0; k--) { var r = Math.floor(rnd() * (k + 1)); var x = t[k]; t[k] = t[r]; t[r] = x; }
+  return t;
+}
+
+function dessiner() {
+  var max = jourMax();
+  var grille = document.getElementById('grille');
+  grille.innerHTML = '';
+  ordre().forEach(function(j) {
+    var b = document.createElement('button');
+    var c = data.jours[String(j)];
+    var libre = j <= max;
+    var deja = libre && ouverts[j];
+    b.className = 'case' + (!libre ? ' verrouille' : '') + (libre && j === max && max < NB_JOURS ? ' aujourdhui' : '') + (deja ? ' ouvert' : '');
+    b.setAttribute('aria-label', 'Case ' + j + (libre ? '' : ' (pas encore ouverte)'));
+    if (deja && c && c.couverture) {
+      var img = document.createElement('img');
+      img.src = c.couverture; img.alt = '';
+      img.onerror = function() { img.remove(); b.classList.add('sans-couv'); };
+      b.appendChild(img);
+    } else if (deja) { b.classList.add('sans-couv'); }
+    var n = document.createElement('span'); n.className = 'num'; n.textContent = j; b.appendChild(n);
+    b.onclick = function() { cliquer(j, b); };
+    grille.appendChild(b);
+  });
+  var s = document.getElementById('statut');
+  if (max === 0) s.textContent = '🎁 Ouverture de la première case le 1er décembre';
+  else if (max >= NB_JOURS) s.textContent = '🎄 Toutes les cases sont ouvertes — joyeux Noël !';
+  else s.textContent = '✨ Aujourd’hui : la case n° ' + max + ' vous attend';
+}
+
+function cliquer(j, el) {
+  if (j > jourMax()) {
+    el.classList.remove('tremble'); void el.offsetWidth; el.classList.add('tremble');
+    document.getElementById('statut').textContent = '🔒 Patience… cette case s’ouvrira le ' + (j === 1 ? '1er' : j) + ' ' + MOIS[11] + '.';
+    return;
+  }
+  var c = data.jours[String(j)];
+  ouverts[j] = true; ecrire();
+  montrer(j, c);
+  dessiner();
+}
+
+function montrer(j, c) {
+  document.getElementById('mJour').textContent = 'Case n° ' + j;
+  var couv = document.getElementById('mCouv'); couv.innerHTML = '';
+  var cata = document.getElementById('mCata');
+  if (!c || !c.titre) {
+    document.getElementById('mTitre').textContent = 'Une surprise arrive…';
+    document.getElementById('mAuteur').textContent = '';
+    document.getElementById('mCitation').textContent = 'Notre libraire prépare encore cette case. Repassez un peu plus tard !';
+    document.getElementById('mLibraire').textContent = '';
+    couv.textContent = '🎁'; cata.style.display = 'none';
+  } else {
+    document.getElementById('mTitre').textContent = c.titre;
+    document.getElementById('mAuteur').textContent = c.auteur || '';
+    document.getElementById('mCitation').textContent = c.citation ? '« ' + c.citation + ' »' : '';
+    document.getElementById('mCitation').style.display = c.citation ? '' : 'none';
+    document.getElementById('mLibraire').textContent = c.libraire ? '— ' + c.libraire : '';
+    if (c.couverture) {
+      var img = document.createElement('img'); img.src = c.couverture; img.alt = 'Couverture de ' + c.titre;
+      img.onerror = function() { couv.textContent = '📖'; };
+      couv.appendChild(img);
+    } else couv.textContent = '📖';
+    cata.style.display = '';
+    cata.href = 'catalogue.html?q=' + encodeURIComponent(c.ean || c.titre);
+  }
+  document.getElementById('fond').classList.add('ouvert');
+}
+function fermer() { document.getElementById('fond').classList.remove('ouvert'); }
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') fermer(); });
+
+function neige() {
+  var box = document.getElementById('flocons');
+  for (var i = 0; i < 28; i++) {
+    var f = document.createElement('span'); f.className = 'flocon'; f.textContent = i % 3 ? '❄' : '•';
+    f.style.left = Math.random() * 100 + '%';
+    f.style.fontSize = (8 + Math.random() * 14) + 'px';
+    f.style.animationDuration = (9 + Math.random() * 12) + 's';
+    f.style.animationDelay = (-Math.random() * 20) + 's';
+    box.appendChild(f);
+  }
+}
+
+(async function() {
+  neige();
+  annee = auj.getFullYear();
+  try {
+    var r = await fetch(RAW + 'avent.json?t=' + Date.now());
+    if (r.ok) { data = await r.json(); if (data.annee) annee = data.annee; }
+  } catch (e) {}
+  if (!data.jours) data.jours = {};
+  ouverts = lire();
+  dessiner();
+  if (!Object.keys(data.jours).length) {
+    document.getElementById('statut').textContent = '🎁 Le calendrier se prépare… revenez très vite !';
+  }
+})();
+</script>
+</body>
+</html>

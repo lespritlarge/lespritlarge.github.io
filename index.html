@@ -240,6 +240,19 @@
     .btn-reserve.available:hover { background: var(--wood-dark); }
     .btn-reserve.unavailable { background: #ddd; color: #999; cursor: not-allowed; }
 
+
+    /* ── CALENDRIER DE L'AVENT (décembre seulement) ── */
+    #avent-home { display:none; background:radial-gradient(ellipse at top,#5c1a1a 0%,#2a0d0d 75%); color:#f2f0ef; text-align:center; position:relative; overflow:hidden; }
+    #avent-home .av-etiq { font-family:'Raleway',sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.25em; text-transform:uppercase; color:#d9b25f; margin-bottom:.6rem; }
+    #avent-home h2 { font-family:'Playfair Display',serif; font-style:italic; font-weight:900; font-size:clamp(1.7rem,4.5vw,2.6rem); margin-bottom:.6rem; }
+    #avent-home p { font-style:italic; color:rgba(242,240,239,.75); max-width:520px; margin:0 auto 1.4rem; line-height:1.6; }
+    .av-jours { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; max-width:620px; margin:0 auto 1.5rem; }
+    .av-j { width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center; border-radius:5px; font-family:'Playfair Display',serif; font-weight:700; font-size:.85rem; border:1.5px solid rgba(217,178,95,.45); color:rgba(242,240,239,.45); text-decoration:none; }
+    .av-j.ouvert { background:rgba(217,178,95,.2); color:#f2f0ef; border-color:#d9b25f; }
+    .av-j.auj { background:#d9b25f; color:#2a0d0d; border-color:#d9b25f; box-shadow:0 0 16px rgba(217,178,95,.8); }
+    .av-btn { display:inline-block; background:#d9b25f; color:#2a0d0d; font-family:'Raleway',sans-serif; font-weight:700; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; padding:.85rem 1.8rem; border-radius:3px; }
+    .av-btn:hover { background:#f0cd7f; }
+
     /* ── COUPS DE CŒUR ── */
     #coups-de-coeur { background: var(--parchment); }
     .coup-card {
@@ -757,6 +770,15 @@
 
 
 
+<!-- CALENDRIER DE L'AVENT : n'apparaît qu'en décembre, si le calendrier est actif (avent.json) -->
+<section id="avent-home" class="section-wrap">
+  <div class="av-etiq">🎄 Décembre à L'Esprit Large</div>
+  <h2>Le calendrier de l'Avent</h2>
+  <p id="avSous">Une case par jour, un coup de cœur de la librairie à découvrir.</p>
+  <div class="av-jours" id="avJours"></div>
+  <a class="av-btn" href="https://esprit-large.com/avent.html" id="avBtn">Ouvrir la case du jour</a>
+</section>
+
 <!-- COUPS DE CŒUR -->
 <section id="coups-de-coeur" class="section-wrap">
   <div class="section-header">
@@ -906,6 +928,35 @@
 </div>
 
 <script>
+/* ── CALENDRIER DE L'AVENT (décembre uniquement) ── */
+async function chargerAvent() {
+  try {
+    var auj = new Date();
+    try { var p = new URLSearchParams(location.search).get('date'); if (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) { var a = p.split('-'); auj = new Date(+a[0], +a[1] - 1, +a[2]); } } catch (e) {}
+    if (auj.getMonth() !== 11) return;                       // seulement en décembre
+    var r = await fetch('https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/avent.json?t=' + Date.now());
+    if (!r.ok) return;
+    var d = await r.json();
+    if (d.actif === false || (d.annee && d.annee !== auj.getFullYear())) return;
+    var jour = Math.min(auj.getDate(), 24);
+    var box = document.getElementById('avJours'); box.innerHTML = '';
+    for (var j = 1; j <= 24; j++) {
+      var s = document.createElement('a');
+      s.href = 'https://esprit-large.com/avent.html';
+      s.className = 'av-j' + (j < jour ? ' ouvert' : '') + (j === jour && auj.getDate() <= 24 ? ' auj' : '');
+      s.textContent = j; box.appendChild(s);
+    }
+    document.getElementById('avBtn').textContent = auj.getDate() <= 24 ? 'Ouvrir la case n° ' + jour : 'Revoir le calendrier';
+    document.getElementById('avent-home').style.display = 'block';
+    // Lien dans le menu et le pied de page
+    document.querySelectorAll('.nav-links, .f-links').forEach(function(ul) {
+      var li = document.createElement('li');
+      li.innerHTML = '<a href="https://esprit-large.com/avent.html">🎄 Avent</a>';
+      var ref = ul.children[2]; ul.insertBefore(li, ref || null);
+    });
+  } catch (e) {}
+}
+
 /* ── COUPS DE CŒUR ── */
 async function chargerCoups() {
   try {
@@ -1103,6 +1154,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 /* ── INIT ── */
+chargerAvent();
 chargerCoups();
 chargerEvenements();
 chargerBlog();
