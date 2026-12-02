@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-02T13:24:14.721Z",
+  "mis_a_jour": "2026-12-02T13:25:13.888Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -42,7 +42,15 @@
       "auteur": "Staal Shakti",
       "couverture": "https://couverture.geobib.fr/api/v1/9782378883577/large",
       "citation": "Le Père Noël cherche un nouveau renne pour tirer son traineau... qui va t il choisir ? C'est drôle et poétique, à partir de 4 ans",
-      "libraire": ""
+      "libraire": "Nadine"
+    },
+    "6": {
+      "ean": "9791025207291",
+      "titre": "PETIT ÉLOGE DE L'AMITIÉ",
+      "auteur": "Léa WIAZEMSKY",
+      "couverture": "https://couverture.geobib.fr/api/v1/9791025207291/large",
+      "citation": "Un livre à offrir à un compagnon de route.. Un joli cadeau",
+      "libraire": "Nadine"
     },
     "10": {
       "ean": "9782363392435",
