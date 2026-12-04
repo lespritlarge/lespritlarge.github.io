@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-04T12:25:39.342Z",
+  "mis_a_jour": "2026-12-04T12:27:43.669Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -24,7 +24,7 @@
       "ean": "9782488557306",
       "titre": "UNE SAISON À TÉHÉRAN",
       "auteur": "Lucie Azéma",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782488557306/large",
+      "couverture": "https://images.centprod.com/3026900001000/66yE0fMOp2yqQnenAPnzWDIN6OshgBO4Dk_88x3gy9dBhJ7dwhSF8w-cover-large.jpg",
       "citation": "Un destin de femme, un coup de foudre pour un lieu. Lucie Azema retourne plusieurs fois en Iran, pour y vivre, y travailler et elle nous confie son amour pour ce pays",
       "libraire": "Nadine"
     },
@@ -40,7 +40,7 @@
       "ean": "9782378883577",
       "titre": "LE LOUP ET LA GRANDE NUIT DE NOËL",
       "auteur": "Staal Shakti",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782378883577/large",
+      "couverture": "https://images.centprod.com/3026900001000/66yE0fMOp2wScB2knMRKnLTl0TxEkqKeomJu--sXm7MC8PhcQN-ysA-cover-large.jpg",
       "citation": "Le Père Noël cherche un nouveau renne pour tirer son traineau... qui va t il choisir ? C'est drôle et poétique, à partir de 4 ans",
       "libraire": "Nadine"
     },
@@ -52,14 +52,6 @@
       "citation": "Un livre à offrir à un compagnon de route.. Un joli cadeau",
       "libraire": "Nadine"
     },
-    "7": {
-      "ean": "9782205217391",
-      "titre": "L'INSENSÉ",
-      "auteur": "Manu Larcenet",
-      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782205217391-1793281047211.png",
-      "citation": "Le temps qui passe et la poésie de la vieillesse... A lire!",
-      "libraire": ""
-    },
     "10": {
       "ean": "9782363392435",
       "titre": "LE SIGISBÉE",
@@ -67,14 +59,6 @@
       "couverture": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1763717648i/242053744.jpg",
       "citation": "Un trio amoureux à Venise au XVIIIème siècle... Déliceux et délicat comme un bonbon",
       "libraire": "Nadine"
-    },
-    "15": {
-      "ean": "9782810206087",
-      "titre": "LES ENFANTS PERDUS",
-      "auteur": "Neyef",
-      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782810206087-1793281234545.png",
-      "citation": "Une réécriture de Peter Pan, noire, violente mais avec des petits morceaux d'espoir...",
-      "libraire": ""
     }
   }
 }
