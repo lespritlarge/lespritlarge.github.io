@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-02T13:25:13.888Z",
+  "mis_a_jour": "2026-12-04T12:25:39.342Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -52,6 +52,14 @@
       "citation": "Un livre à offrir à un compagnon de route.. Un joli cadeau",
       "libraire": "Nadine"
     },
+    "7": {
+      "ean": "9782205217391",
+      "titre": "L'INSENSÉ",
+      "auteur": "Manu Larcenet",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782205217391-1793281047211.png",
+      "citation": "Le temps qui passe et la poésie de la vieillesse... A lire!",
+      "libraire": ""
+    },
     "10": {
       "ean": "9782363392435",
       "titre": "LE SIGISBÉE",
@@ -59,6 +67,14 @@
       "couverture": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1763717648i/242053744.jpg",
       "citation": "Un trio amoureux à Venise au XVIIIème siècle... Déliceux et délicat comme un bonbon",
       "libraire": "Nadine"
+    },
+    "15": {
+      "ean": "9782810206087",
+      "titre": "LES ENFANTS PERDUS",
+      "auteur": "Neyef",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782810206087-1793281234545.png",
+      "citation": "Une réécriture de Peter Pan, noire, violente mais avec des petits morceaux d'espoir...",
+      "libraire": ""
     }
   }
 }
