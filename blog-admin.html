@@ -169,6 +169,7 @@ details[open] .rblock summary::before{transform:rotate(90deg);}
     <button class="tab" onclick="switchTab('votes',this)">🗳️ Votes BD</button>
     <button class="tab" onclick="switchTab('votesroman',this)">📖 Votes Roman</button>
     <button class="tab" onclick="switchTab('avent',this)">🎄 Avent</button>
+    <button class="tab" onclick="switchTab('navigation',this)">🗺️ Navigation</button>
   </div>
 
   <div class="body">
@@ -662,6 +663,24 @@ details[open] .rblock summary::before{transform:rotate(90deg);}
   </div>
 </div>
 
+<div class="panel" id="panel-navigation">
+  <div style="padding:2rem;background:var(--warm);width:100%;overflow-y:auto;">
+    <div class="fhead">🗺️ Navigation du site</div>
+    <p style="font-family:Lora,serif;font-style:italic;font-size:.88rem;color:var(--soft);margin-bottom:1rem;line-height:1.6;">
+      Gérez les liens de la barre de navigation et du pied de page. L'ordre ici est l'ordre affiché sur le site. Glissez-déposez pour réorganiser.
+    </p>
+    <div id="navList" style="margin-bottom:1.2rem;"></div>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+      <button onclick="Navigation.ajouter()" class="btn-new" style="font-size:.8rem;">+ Ajouter un lien</button>
+    </div>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;">
+      <button onclick="Navigation.sauvegarder()" class="btn-save" style="max-width:340px;">💾 Publier la navigation</button>
+      <button onclick="Navigation.deployer()" style="background:#27ae60;color:#fff;border:none;border-radius:3px;padding:.5rem 1.1rem;font-size:.75rem;font-weight:700;cursor:pointer;">🚀 Déployer sur toutes les pages</button>
+    </div>
+    <p id="navDeployStatus" style="font-size:.78rem;color:var(--soft);margin-top:.8rem;display:none;"></p>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -724,6 +743,7 @@ function switchTab(name, el) {
     if (name === 'votesroman') VotesRoman.charger();
     if (name === 'coups')    Coups.charger();
     if (name === 'avent')    Avent.charger();
+    if (name === 'navigation') Navigation.charger();
   }
 }
 
@@ -3141,6 +3161,185 @@ var VotesRoman = (function() {
   }
 
   return { charger: charger, chargerRomans: chargerRomans, importerDepuisPrix: importerDepuisPrix, ajouterRoman: ajouterRoman, maj: maj, supprimerRoman: supprimerRoman, sauvegarderRomans: sauvegarderRomans, supprimerVote: supprimerVote, ajouterVoteManuel: ajouterVoteManuel, toggleOuvert: toggleOuvert, nouvelleEdition: nouvelleEdition };
+})();
+
+/* ═══════════════════ NAVIGATION ═══════════════════ */
+var Navigation = (function() {
+  var items = [];
+  var sha = null;
+  var FILE = 'nav.json';
+  var PAGES_PUBLIQUES = [
+    'index.html','catalogue.html','blog.html','coups.html','evenements.html',
+    'prix.html','a-propos.html','avisdetempete.html','avent.html','escapades.html',
+    'vote.html','vote-roman.html'
+  ];
+
+  async function charger() {
+    try {
+      var r = await ghRead(FILE);
+      items = r.data || [];
+      sha = r.sha;
+    } catch(e) {
+      items = [];
+      sha = null;
+    }
+    render();
+  }
+
+  function render() {
+    var c = document.getElementById('navList');
+    if (!items.length) {
+      c.innerHTML = '<div style="padding:1rem;color:var(--soft);font-style:italic;">Aucun lien configuré.</div>';
+      return;
+    }
+    var h = '<div style="display:flex;flex-direction:column;gap:.5rem;">';
+    items.forEach(function(it, i) {
+      var bg = it.masque ? 'rgba(0,0,0,.06)' : '#fff';
+      var opacity = it.masque ? '0.5' : '1';
+      h += '<div draggable="true" data-idx="'+i+'" ondragstart="Navigation.dragStart(event,'+i+')" ondragover="Navigation.dragOver(event)" ondrop="Navigation.drop(event,'+i+')" '
+        + 'style="background:'+bg+';opacity:'+opacity+';border:1px solid rgba(92,26,26,.12);border-radius:6px;padding:.7rem 1rem;display:flex;align-items:center;gap:.8rem;cursor:grab;">'
+        + '<span style="font-size:1.1rem;cursor:grab;">☰</span>'
+        + '<span style="font-size:1.1rem;width:2rem;text-align:center;">' + (it.emoji || '—') + '</span>'
+        + '<input type="text" value="' + esc(it.label) + '" onchange="Navigation.maj('+i+',&quot;label&quot;,this.value)" '
+        + 'style="flex:1;min-width:120px;padding:.35rem .5rem;border:1px solid rgba(92,26,26,.2);border-radius:3px;font-size:.85rem;" placeholder="Libellé"/>'
+        + '<input type="text" value="' + esc(it.emoji || '') + '" onchange="Navigation.maj('+i+',&quot;emoji&quot;,this.value)" '
+        + 'style="width:3rem;text-align:center;padding:.35rem;border:1px solid rgba(92,26,26,.2);border-radius:3px;font-size:.85rem;" placeholder="🎄"/>'
+        + '<input type="text" value="' + esc(it.href) + '" onchange="Navigation.maj('+i+',&quot;href&quot;,this.value)" '
+        + 'style="width:160px;padding:.35rem .5rem;border:1px solid rgba(92,26,26,.2);border-radius:3px;font-size:.8rem;font-family:monospace;" placeholder="page.html"/>'
+        + '<label style="font-size:.72rem;white-space:nowrap;cursor:pointer;"><input type="checkbox" ' + (it.saisonnier ? 'checked' : '') + ' onchange="Navigation.maj('+i+',&quot;saisonnier&quot;,this.checked)"/> Saisonnier</label>'
+        + '<label style="font-size:.72rem;white-space:nowrap;cursor:pointer;"><input type="checkbox" ' + (it.masque ? 'checked' : '') + ' onchange="Navigation.maj('+i+',&quot;masque&quot;,this.checked)"/> Masqué</label>'
+        + '<button onclick="Navigation.supprimer('+i+')" style="background:none;border:none;color:#c0392b;cursor:pointer;font-size:1rem;" title="Supprimer">🗑</button>'
+        + '</div>';
+    });
+    h += '</div>';
+    c.innerHTML = h;
+  }
+
+  function esc(s) { return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function maj(idx, champ, val) {
+    if (champ === 'saisonnier' || champ === 'masque') {
+      items[idx][champ] = !!val;
+      if (!val) delete items[idx][champ]; // ne garder que si true
+    } else {
+      items[idx][champ] = val;
+    }
+    render();
+  }
+
+  function ajouter() {
+    items.push({ label: 'Nouveau lien', href: 'page.html', emoji: '' });
+    render();
+    // scroll vers le bas
+    var c = document.getElementById('navList');
+    c.scrollTop = c.scrollHeight;
+  }
+
+  function supprimer(idx) {
+    if (!confirm('Supprimer le lien « ' + items[idx].label + ' » ?')) return;
+    items.splice(idx, 1);
+    render();
+  }
+
+  // Drag & drop pour réordonner
+  var dragIdx = null;
+  function dragStart(e, idx) { dragIdx = idx; e.dataTransfer.effectAllowed = 'move'; }
+  function dragOver(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }
+  function drop(e, targetIdx) {
+    e.preventDefault();
+    if (dragIdx === null || dragIdx === targetIdx) return;
+    var moved = items.splice(dragIdx, 1)[0];
+    items.splice(targetIdx, 0, moved);
+    dragIdx = null;
+    render();
+  }
+
+  async function sauvegarder() {
+    try {
+      sha = await ghWrite(FILE, items, sha, getToken());
+      toast('✅ Navigation publiée !');
+    } catch(e) {
+      toast('❌ Erreur : ' + e.message);
+    }
+  }
+
+  // Déployer nav.js sur toutes les pages publiques
+  async function deployer() {
+    var status = document.getElementById('navDeployStatus');
+    status.style.display = 'block';
+    status.textContent = '⏳ Déploiement en cours…';
+    var token = getToken();
+    if (!token) { toast('❌ Token GitHub requis.'); return; }
+    var ok = 0, err = 0;
+    for (var i = 0; i < PAGES_PUBLIQUES.length; i++) {
+      var page = PAGES_PUBLIQUES[i];
+      status.textContent = '⏳ ' + page + ' (' + (i+1) + '/' + PAGES_PUBLIQUES.length + ')…';
+      try {
+        var patched = await patchPage(page, token);
+        if (patched) ok++;
+      } catch(e) {
+        err++;
+        console.error('Nav deploy error on ' + page, e);
+      }
+    }
+    status.textContent = '✅ Terminé : ' + ok + ' page(s) mise(s) à jour' + (err ? ', ' + err + ' erreur(s)' : '') + '.';
+    toast('✅ Navigation déployée sur ' + ok + ' page(s).');
+  }
+
+  async function patchPage(filename, token) {
+    // Lire la page via API (besoin du contenu + sha)
+    var apiUrl = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + filename;
+    var r = await fetch(apiUrl, { headers: { Authorization: 'token ' + token } });
+    if (!r.ok) throw new Error(r.status);
+    var d = await r.json();
+    var content = atob(d.content.replace(/\n/g, ''));
+    // Décoder proprement en UTF-8
+    var bytes = new Uint8Array(content.length);
+    for (var j = 0; j < content.length; j++) bytes[j] = content.charCodeAt(j);
+    var html = new TextDecoder('utf-8').decode(bytes);
+
+    var modified = false;
+
+    // 1) Vider le <ul class="nav-links"> (garder les balises, vider le contenu)
+    html = html.replace(
+      /(<ul\s+class="nav-links">)([\s\S]*?)(<\/ul>)/g,
+      function(m, open, inner, close) { modified = true; return open + close; }
+    );
+
+    // 2) Vider le <ul class="f-links"> qui suit "Navigation"
+    html = html.replace(
+      /(<p\s+class="f-h">Navigation<\/p>\s*<ul\s+class="f-links">)([\s\S]*?)(<\/ul>)/,
+      function(m, open, inner, close) { modified = true; return open + close; }
+    );
+
+    // 3) Ajouter <script src="nav.js"></script> juste avant </body> si absent
+    if (html.indexOf('nav.js') === -1) {
+      html = html.replace('</body>', '<script src="nav.js"></script>\n</body>');
+      modified = true;
+    }
+
+    if (!modified) return false;
+
+    // Écrire la page modifiée
+    var encoded = btoa(unescape(encodeURIComponent(html)));
+    var wr = await fetch(apiUrl, {
+      method: 'PUT',
+      headers: { Authorization: 'token ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: 'nav: centralisation navigation (' + filename + ')',
+        content: encoded,
+        sha: d.sha
+      })
+    });
+    if (!wr.ok) throw new Error('PUT ' + wr.status);
+    return true;
+  }
+
+  return {
+    charger: charger, render: render, maj: maj, ajouter: ajouter, supprimer: supprimer,
+    sauvegarder: sauvegarder, deployer: deployer,
+    dragStart: dragStart, dragOver: dragOver, drop: drop
+  };
 })();
 
 var Commentaires = (function() {
