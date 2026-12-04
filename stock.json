@@ -78005,9 +78005,10 @@
       "genre": "BD - Adultes",
       "langue": "Français",
       "prix": "28€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9791040807087/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9791040807087-1796391059422.png",
       "stock": 1,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9791037516497",
@@ -237773,9 +237774,10 @@
       "genre": "",
       "langue": "Français",
       "prix": "",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782378880750/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782378880750-1796391105582.png",
       "stock": 0,
-      "statut": "a_commander"
+      "statut": "a_commander",
+      "edite_manuellement": true
     },
     {
       "ean": "9782352634836",
