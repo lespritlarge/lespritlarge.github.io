@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-04T13:28:05.324Z",
+  "mis_a_jour": "2026-12-04T13:31:29.755Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -90,6 +90,14 @@
       "auteur": "Patricia Finn",
       "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782226504814-1793279283352.png",
       "citation": "Une histoire de seconde chances racontée avec humour et émotion.",
+      "libraire": ""
+    },
+    "12": {
+      "ean": "9791040807087",
+      "titre": "LA DRAGONNE ET LE DRÔLE",
+      "auteur": "Damien Galisson, Inker Alex W",
+      "couverture": "https://couverture.geobib.fr/api/v1/9791040807087/large",
+      "citation": "Un récit médiéval fantastique au ton poétique et décalé servi par un travail graphique magnifique, tout à la plume sur du papier épais!",
       "libraire": ""
     }
   }
