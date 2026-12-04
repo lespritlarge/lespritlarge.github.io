@@ -102022,9 +102022,10 @@
       "genre": "Jeunesse - Albums",
       "langue": "Français",
       "prix": "18.50€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782378883577/large",
+      "couverture": "https://images.centprod.com/3026900001000/66yE0fMOp2wScB2knMRKnLTl0TxEkqKeomJu--sXm7MC8PhcQN-ysA-cover-large.jpg",
       "stock": 5,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9791039503440",
