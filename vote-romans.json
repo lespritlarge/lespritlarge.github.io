@@ -2,5 +2,55 @@
   "titre": "Prix du Premier Roman 2026",
   "intro": "Classez les romans de votre préféré à votre moins préféré. Chaque position compte !",
   "ouvert": true,
-  "romans": []
+  "romans": [
+    {
+      "id": "rom1796383002450559",
+      "titre": "Roxanne",
+      "auteur": "Romain Aguilla",
+      "editeur": "",
+      "couverture": "https://images.centprod.com/3026900001000/66yE0fMOp2xptK2S3TamRYFdaCpWW6ABqjY8ISlDIw_8k4NDNBPEVg-cover-large.jpg"
+    },
+    {
+      "id": "rom1796383002450380",
+      "titre": "Le bruit du melon qui explose",
+      "auteur": "Marie Colombe",
+      "editeur": "",
+      "couverture": "https://images.centprod.com/3026900001000/66yE0fMOp2xppQsvZY5Bfcs-p3FgFg6DULeuCdW7mSmjQTyGEPv8LA-cover-large.jpg"
+    },
+    {
+      "id": "rom1796383002450469",
+      "titre": "La maison du lac",
+      "auteur": "Marius Loris Rodionoff",
+      "editeur": "",
+      "couverture": "https://images.centprod.com/3026900001000/66yE0fMOp2wEHKK0xIuU9VJqDsOPKj8FIxJhPSiaIMjbDp7BdaYSxw-cover-large.jpg"
+    },
+    {
+      "id": "rom1796383002450760",
+      "titre": "Judith ou l'ordre des choses",
+      "auteur": "Olivier Donneau",
+      "editeur": "",
+      "couverture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx6-F-FUM9H520pSALwiOHcM2-cPDd0q4rMC3EjFrlSJDAykeNocHrr48&s=10"
+    },
+    {
+      "id": "rom1796383002450574",
+      "titre": "Paradisi Gloria",
+      "auteur": "Elise Lespade",
+      "editeur": "",
+      "couverture": "https://images.centprod.com/3026900001000/66yE0fMOp2yI--Tz-H7yLXTjl8EhbJi4MT-nM9SQ-dv_xWtofP2Wrg-cover-large.jpg"
+    },
+    {
+      "id": "rom1796383002450427",
+      "titre": "La fille de.",
+      "auteur": "Anne Pitteloud",
+      "editeur": "",
+      "couverture": "https://images.centprod.com/3026900001000/66yE0fMOp2y7g0ip162j4MaPkD44phFdLZsJslgRS1A9yXDMaA1_kA-cover-large.jpg"
+    },
+    {
+      "id": "rom1796383002450745",
+      "titre": "La frontière des silences",
+      "auteur": "Alain Lecherbault",
+      "editeur": "",
+      "couverture": "https://images.centprod.com/3026900001000/66yE0fMOp2wmUkINWGh2Q_F1LraMJakcPWSPI61zX0YOWrzdSTziXQ-cover-large.jpg"
+    }
+  ]
 }
