@@ -618,9 +618,12 @@ details[open] .rblock summary::before{transform:rotate(90deg);}
     </div>
 
     <!-- Romans en lice -->
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
       <div style="font-family:Raleway,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wood);">Romans en lice</div>
-      <button onclick="VotesRoman.ajouterRoman()" style="background:var(--wood);color:#fff;border:none;border-radius:3px;padding:.4rem .9rem;font-size:.72rem;font-weight:700;cursor:pointer;">+ Ajouter un roman</button>
+      <div style="display:flex;gap:.5rem;">
+        <button onclick="VotesRoman.importerDepuisPrix()" style="background:#e67e22;color:#fff;border:none;border-radius:3px;padding:.4rem .9rem;font-size:.72rem;font-weight:700;cursor:pointer;">📥 Importer depuis sélection Prix</button>
+        <button onclick="VotesRoman.ajouterRoman()" style="background:var(--wood);color:#fff;border:none;border-radius:3px;padding:.4rem .9rem;font-size:.72rem;font-weight:700;cursor:pointer;">+ Ajouter un roman</button>
+      </div>
     </div>
     <div id="vrRomanList" style="display:flex;flex-direction:column;gap:.8rem;margin-bottom:1rem;"></div>
     <button onclick="VotesRoman.sauvegarderRomans()" class="btn-save" style="margin-bottom:2rem;">💾 Publier la liste des romans</button>
@@ -2909,6 +2912,52 @@ var VotesRoman = (function() {
     }).join('');
   }
 
+  function importerDepuisPrix() {
+    ghRead('prix.json').then(function(result) {
+      var data = result.data;
+      if (!data || !data.prix_premier_roman || !data.prix_premier_roman.editions) {
+        toast('Aucune donnée trouvée dans prix.json.');
+        return;
+      }
+      // Trouver l'édition de l'année en cours (ou la plus récente)
+      var editions = data.prix_premier_roman.editions;
+      var annee = new Date().getFullYear();
+      var edition = editions.find(function(e) { return e.annee === annee; });
+      if (!edition) {
+        // Prendre la plus récente
+        editions.sort(function(a, b) { return b.annee - a.annee; });
+        edition = editions[0];
+      }
+      if (!edition || !edition.selection || !edition.selection.length) {
+        toast('Aucune sélection trouvée pour ' + (edition ? edition.annee : annee) + '.');
+        return;
+      }
+      // Vérifier les doublons par titre
+      var existants = romans.map(function(r) { return (r.titre||'').trim().toLowerCase(); });
+      var ajoutes = 0;
+      edition.selection.forEach(function(s) {
+        var t = (s.titre||'').trim();
+        if (!t) return;
+        if (existants.indexOf(t.toLowerCase()) !== -1) return; // déjà présent
+        romans.push({
+          id: uid(),
+          titre: t,
+          auteur: (s.auteur||'').trim(),
+          editeur: (s.editeur||'').trim(),
+          couverture: (s.couverture||'').trim()
+        });
+        existants.push(t.toLowerCase());
+        ajoutes++;
+      });
+      renderRomans();
+      if (ajoutes) {
+        toast(ajoutes + ' roman' + (ajoutes>1?'s':'') + ' importé' + (ajoutes>1?'s':'') + ' depuis la sélection ' + edition.annee + '. Pensez à publier !');
+      } else {
+        toast('Tous les romans de la sélection sont déjà dans la liste.');
+      }
+    });
+  }
+
   function ajouterRoman() {
     romans.push({ id: uid(), titre: '', auteur: '', editeur: '', couverture: '' });
     renderRomans();
@@ -3088,7 +3137,7 @@ var VotesRoman = (function() {
     });
   }
 
-  return { charger: charger, chargerRomans: chargerRomans, ajouterRoman: ajouterRoman, maj: maj, supprimerRoman: supprimerRoman, sauvegarderRomans: sauvegarderRomans, supprimerVote: supprimerVote, ajouterVoteManuel: ajouterVoteManuel, toggleOuvert: toggleOuvert, nouvelleEdition: nouvelleEdition };
+  return { charger: charger, chargerRomans: chargerRomans, importerDepuisPrix: importerDepuisPrix, ajouterRoman: ajouterRoman, maj: maj, supprimerRoman: supprimerRoman, sauvegarderRomans: sauvegarderRomans, supprimerVote: supprimerVote, ajouterVoteManuel: ajouterVoteManuel, toggleOuvert: toggleOuvert, nouvelleEdition: nouvelleEdition };
 })();
 
 var Commentaires = (function() {
