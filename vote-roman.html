@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vote Premier Roman — Librairie L'Esprit Large</title>
+  <meta name="description" content="Votez pour le Prix du Premier Roman à la Librairie L'Esprit Large. Classez les romans du premier au dernier." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400;1,700&family=Lora:ital@0;1&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --cream:#f2f0ef; --warm-white:#f7f5f4;
+      --wood:#8b2e2e; --wood-dark:#5c1a1a; --wood-light:#b86060;
+      --ink:#1e1e1e; --ink-soft:#5a4a4a; --parchment:#ebe8e8;
+      --shadow:rgba(42,31,20,0.1);
+      --gold:#c9a84c; --gold-light:#e8d08a;
+    }
+    body { font-family:'Lora',serif; background:var(--cream); color:var(--ink); line-height:1.6; }
+    a { color:inherit; }
+
+    /* NAV */
+    nav { position:sticky; top:0; z-index:100; background:var(--wood-dark,#5c1a1a); display:flex; align-items:center; justify-content:space-between; padding:0.7rem 2.5rem; box-shadow:0 2px 12px rgba(0,0,0,.3); }
+    .nav-logo { display:flex; align-items:center; gap:.55rem; text-decoration:none; flex-shrink:0; }
+    .nav-logo img { width:40px; height:40px; object-fit:contain; }
+    .nav-logo-text { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:800; color:#f2f0ef; }
+    .nav-logo-text em { color:#b86060; font-style:italic; }
+    .nav-links { display:flex; gap:0; list-style:none; }
+    .nav-links a { font-family:'Raleway',sans-serif; font-size:.72rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:rgba(242,240,239,.72); text-decoration:none; padding:.45rem .75rem; border-radius:3px; transition:color .2s,background .2s; }
+    .nav-links a:hover { color:#f2f0ef; background:rgba(255,255,255,.08); }
+    .nav-links a.nav-active { color:#f2f0ef; background:rgba(255,255,255,.15); font-weight:700; }
+    @media(max-width:800px){ .nav-links{display:none;} }
+
+    /* HEADER */
+    .vote-header { text-align:center; padding:3.5rem 1.5rem 2rem; max-width:760px; margin:0 auto; }
+    .vote-tag { font-family:'Raleway',sans-serif; font-size:.78rem; font-weight:700;
+      letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:.8rem; }
+    .vote-title { font-family:'Playfair Display',serif; font-size:2.6rem; font-weight:700;
+      color:var(--wood-dark); line-height:1.1; margin-bottom:1rem; }
+    .vote-intro { font-size:1.02rem; color:var(--ink-soft); }
+
+    /* RÈGLES */
+    .vote-rules { max-width:680px; margin:0 auto 2.5rem; padding:1.4rem 1.8rem;
+      background:var(--warm-white); border-left:4px solid var(--gold);
+      border-radius:4px; font-size:.92rem; }
+    .vote-rules strong { color:var(--wood-dark); }
+
+    /* BARRE DE PROGRESSION */
+    .progress-bar { position:sticky; top:52px; z-index:50;
+      background:var(--wood); color:#fff; text-align:center; padding:.8rem;
+      font-family:'Raleway',sans-serif; font-weight:700; letter-spacing:.05em;
+      box-shadow:0 2px 12px rgba(0,0,0,.2); }
+    .progress-bar.ready { background:#27ae60; }
+
+    /* LISTE DE CLASSEMENT */
+    .ranking-container { max-width:640px; margin:2rem auto; padding:0 1.5rem; }
+
+    .ranking-item {
+      background:var(--warm-white); border-radius:8px; overflow:hidden;
+      box-shadow:0 2px 12px var(--shadow); margin-bottom:.8rem;
+      display:flex; align-items:center; gap:0;
+      border:2px solid transparent;
+      transition:transform .15s, box-shadow .15s, border-color .15s;
+      cursor:grab; user-select:none; -webkit-user-select:none;
+    }
+    .ranking-item:active { cursor:grabbing; }
+    .ranking-item.dragging {
+      opacity:.6; transform:scale(.97);
+      box-shadow:0 8px 28px rgba(0,0,0,.18);
+    }
+    .ranking-item.drag-over {
+      border-color:var(--gold);
+      box-shadow:0 0 0 2px rgba(201,168,76,.3);
+    }
+
+    .rank-badge {
+      min-width:52px; height:100%; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; padding:1rem .5rem;
+      font-family:'Playfair Display',serif; font-weight:900; font-size:1.4rem;
+      color:#fff; flex-shrink:0;
+    }
+    .rank-badge .rank-label {
+      font-family:'Raleway',sans-serif; font-size:.5rem; font-weight:700;
+      letter-spacing:.1em; text-transform:uppercase; opacity:.7; margin-top:.15rem;
+    }
+    .rank-1 .rank-badge { background:var(--gold); color:var(--wood-dark); }
+    .rank-2 .rank-badge { background:#a0a0a0; }
+    .rank-3 .rank-badge { background:#b87333; }
+    .rank-other .rank-badge { background:var(--wood); }
+
+    .rank-cover-wrap {
+      width:60px; height:84px; flex-shrink:0; margin:.6rem;
+      display:flex; align-items:center; justify-content:center;
+      overflow:hidden; border-radius:3px;
+    }
+    .rank-cover { width:100%; height:100%; object-fit:cover; }
+    .rank-cover-ph { font-size:1.6rem; }
+
+    .rank-info { padding:.8rem 1rem; flex:1; min-width:0; }
+    .rank-titre { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700;
+      color:var(--wood-dark); line-height:1.3; }
+    .rank-auteur { font-size:.82rem; color:var(--ink-soft); margin-top:.15rem; }
+    .rank-editeur { font-size:.72rem; color:var(--wood-light); margin-top:.1rem;
+      font-family:'Raleway',sans-serif; font-weight:600; letter-spacing:.03em; }
+
+    .rank-arrows { display:flex; flex-direction:column; gap:.2rem; padding:.5rem .8rem; flex-shrink:0; }
+    .rank-arrow {
+      width:32px; height:28px; border:1.5px solid var(--parchment); border-radius:4px;
+      background:#fff; color:var(--ink-soft); font-size:.9rem; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:all .15s; font-family:sans-serif;
+    }
+    .rank-arrow:hover:not(:disabled) { border-color:var(--wood-light); background:var(--warm-white); }
+    .rank-arrow:disabled { opacity:.25; cursor:not-allowed; }
+
+    .drag-handle {
+      display:flex; align-items:center; justify-content:center;
+      padding:0 .6rem; color:var(--parchment); font-size:1.2rem;
+      cursor:grab; flex-shrink:0;
+    }
+    .drag-handle:active { cursor:grabbing; }
+
+    /* FORMULAIRE VOTANT */
+    .vote-form { max-width:540px; margin:2rem auto 4rem; padding:2rem;
+      background:var(--warm-white); border-radius:8px; box-shadow:0 2px 12px var(--shadow); }
+    .vote-form h3 { font-family:'Playfair Display',serif; font-size:1.4rem;
+      color:var(--wood-dark); margin-bottom:1.2rem; text-align:center; }
+    .vote-form label { display:block; font-family:'Raleway',sans-serif; font-size:.72rem;
+      font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);
+      margin:1rem 0 .3rem; }
+    .vote-form input, .vote-form textarea { width:100%; padding:.7rem 1rem;
+      font-family:'Lora',serif; font-size:.95rem; border:1.5px solid var(--parchment);
+      border-radius:4px; background:#fff; color:var(--ink); outline:none; }
+    .vote-form input:focus, .vote-form textarea:focus { border-color:var(--wood); }
+    .vote-recap { background:var(--cream); border-radius:4px; padding:1rem 1.2rem;
+      margin-bottom:1.2rem; font-size:.9rem; }
+    .vote-recap-item { display:flex; justify-content:space-between; padding:.25rem 0;
+      border-bottom:1px solid var(--parchment); }
+    .vote-recap-item:last-child { border-bottom:none; }
+    .vote-recap-rank { font-family:'Raleway',sans-serif; font-weight:700; font-size:.8rem;
+      color:var(--wood); min-width:24px; }
+    .vote-recap-titre { flex:1; }
+    .vote-recap-empty { font-style:italic; color:var(--ink-soft); text-align:center; }
+    .btn-vote { width:100%; background:var(--wood); color:#fff; border:none;
+      border-radius:4px; padding:.9rem; font-family:'Raleway',sans-serif; font-size:.85rem;
+      font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+      margin-top:1.2rem; transition:background .2s; }
+    .btn-vote:hover { background:var(--wood-dark); }
+    .btn-vote:disabled { opacity:.5; cursor:not-allowed; }
+
+    /* TOAST */
+    .toast { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%);
+      background:var(--wood-dark); color:#fff; padding:1rem 1.8rem; border-radius:6px;
+      font-family:'Raleway',sans-serif; font-size:.9rem; box-shadow:0 8px 28px rgba(0,0,0,.3);
+      opacity:0; pointer-events:none; transition:opacity .3s, transform .3s; z-index:9999; }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(-10px); }
+
+    /* MERCI */
+    .vote-merci { max-width:560px; margin:4rem auto; padding:3rem 2rem; text-align:center;
+      background:var(--warm-white); border-radius:8px; box-shadow:0 2px 12px var(--shadow); display:none; }
+    .vote-merci.show { display:block; }
+    .vote-merci h2 { font-family:'Playfair Display',serif; font-size:2rem; color:var(--wood-dark); margin-bottom:1rem; }
+
+    /* VOTE CLOS */
+    #voteClosMsg { display:none; max-width:560px; margin:2rem auto; padding:2.5rem 2rem;
+      text-align:center; background:var(--warm-white); border-radius:8px;
+      box-shadow:0 2px 12px var(--shadow); }
+
+    /* FOOTER */
+    .site-footer { background:#5c1a1a; color:#f2f0ef; padding:3rem; display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:2rem; margin-top:3rem; }
+    .site-footer .f-logo { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; margin-bottom:.8rem; }
+    .site-footer .f-desc { font-size:.85rem; opacity:.85; line-height:1.7; }
+    .site-footer .f-h { font-family:'Raleway',sans-serif; font-size:.78rem; font-weight:700;
+      letter-spacing:.1em; text-transform:uppercase; margin-bottom:.8rem; color:#d9a0a0; }
+    .site-footer .f-links { list-style:none; }
+    .site-footer .f-links li { margin-bottom:.5rem; }
+    .site-footer .f-links a { color:#f2f0ef; text-decoration:none; font-size:.88rem; opacity:.85; transition:opacity .2s; }
+    .site-footer .f-links a:hover { opacity:1; }
+    .site-footer-bottom { background:#3a0e0e; color:#f2f0ef; text-align:center;
+      font-size:.72rem; padding:.8rem; }
+
+    @media (max-width:600px) {
+      .vote-title { font-size:2rem; }
+      .rank-cover-wrap { width:48px; height:67px; margin:.4rem; }
+      .rank-info { padding:.6rem .5rem; }
+      .rank-titre { font-size:.9rem; }
+      .rank-badge { min-width:40px; font-size:1.1rem; }
+      .rank-arrows { padding:.3rem .4rem; }
+      .rank-arrow { width:28px; height:24px; font-size:.8rem; }
+      .drag-handle { padding:0 .3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="https://esprit-large.com/">
+    <img src="images/logo.png" alt="L'Esprit Large" onerror="this.style.display='none'" />
+    <span class="nav-logo-text">L'<em>Esprit</em> Large</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="https://esprit-large.com/catalogue.html">Catalogue</a></li>
+    <li><a href="https://esprit-large.com/coups.html">❤️ Coups de cœur</a></li>
+    <li><a href="https://esprit-large.com/evenements.html">Événements</a></li>
+    <li><a href="https://esprit-large.com/blog.html">Blog</a></li>
+    <li><a href="https://esprit-large.com/avisdetempete.html">🌊 Avis de Tempête</a></li>
+    <li><a href="https://esprit-large.com/escapades.html">🧳 Escapades</a></li>
+    <li><a href="https://esprit-large.com/prix.html" class="nav-active">🏆 Nos Prix</a></li>
+    <li><a href="https://esprit-large.com/a-propos.html">À propos</a></li>
+  </ul>
+</nav>
+
+<div class="progress-bar" id="progressBar">
+  Classez les <span id="totalRomans">0</span> romans dans votre ordre de préférence
+</div>
+
+<div class="vote-header">
+  <div class="vote-tag">★ Prix du Premier Roman</div>
+  <h1 class="vote-title" id="voteTitle">Votez pour le Prix du Premier Roman</h1>
+  <p class="vote-intro" id="voteIntro">Classez les romans de votre préféré à votre moins préféré. Chaque position compte !</p>
+</div>
+
+<div id="voteClosMsg">
+  <div style="font-size:2.2rem;margin-bottom:1rem;">🔒</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--wood-dark);margin-bottom:.8rem;">Le vote est clos</h2>
+  <p style="color:var(--ink-soft);">Merci à tous les participants ! Les résultats seront bientôt annoncés en librairie.</p>
+</div>
+
+<div class="vote-rules" id="voteRulesBlock">
+  <strong>Comment voter ?</strong><br/>
+  Classez les romans du <strong>premier</strong> (votre coup de cœur) au <strong>dernier</strong>.<br/>
+  Utilisez les flèches ▲ ▼ ou glissez-déposez les cartes pour les réorganiser.<br/>
+  Chaque rang attribue des points : 1er → le plus de points, dernier → le moins.
+</div>
+
+<div class="ranking-container" id="rankingList">
+  <p style="text-align:center;font-style:italic;color:var(--ink-soft);padding:2rem;">Chargement des romans…</p>
+</div>
+
+<div class="vote-form" id="voteForm">
+  <h3>Votre vote</h3>
+  <div class="vote-recap" id="voteRecap"><div class="vote-recap-empty">Le classement ci-dessus sera envoyé.</div></div>
+  <label>Nom *</label>
+  <input type="text" id="vNom" placeholder="Dupont" />
+  <label>Prénom *</label>
+  <input type="text" id="vPrenom" placeholder="Marie" />
+  <label>Commentaire (facultatif)</label>
+  <textarea id="vComment" rows="2" placeholder="Un mot sur vos choix…"></textarea>
+  <button class="btn-vote" id="btnVote" onclick="envoyerVote()">🗳️ Envoyer mon classement</button>
+</div>
+
+<div class="vote-merci" id="voteMerci">
+  <h2>Merci pour votre vote !</h2>
+  <p>Votre classement a bien été enregistré. Rendez-vous bientôt pour les résultats !</p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer class="site-footer" id="contact">
+  <div>
+    <div class="f-logo">L'Esprit Large</div>
+    <p class="f-desc">Librairie indépendante au cœur de Guérande.</p>
+    <p class="f-desc" style="margin-top:.8rem;">📍 12, Rue Vannetaise, 44350 Guérande<br/>📞 02 40 23 44 44<br/>📧 <a href="mailto:contact@esprit-large.com">contact@esprit-large.com</a></p>
+    <p class="f-desc" style="margin-top:.8rem;">🕐 <strong style="color:#b86060;">Horaires</strong><br/>Lun : 14h30–18h00<br/>Mar/Mer/Ven/Sam : 9h30–19h00<br/>Jeu : 9h30–12h30 &amp; 14h30–18h30<br/>Dim &amp; Fériés : fermé</p>
+  </div>
+  <div>
+    <p class="f-h">Navigation</p>
+    <ul class="f-links">
+      <li><a href="https://esprit-large.com/catalogue.html">Catalogue</a></li>
+      <li><a href="https://esprit-large.com/coups.html">❤️ Coups de cœur</a></li>
+      <li><a href="https://esprit-large.com/evenements.html">Événements</a></li>
+      <li><a href="https://esprit-large.com/blog.html">Blog</a></li>
+      <li><a href="https://esprit-large.com/avisdetempete.html">🌊 Avis de Tempête</a></li>
+      <li><a href="https://esprit-large.com/escapades.html">🧳 Escapades</a></li>
+      <li><a href="https://esprit-large.com/prix.html">🏆 Nos Prix</a></li>
+      <li><a href="https://esprit-large.com/a-propos.html">À propos</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="f-h">Commander en ligne</p>
+    <ul class="f-links">
+      <li><a href="https://www.placedeslibraires.fr/" target="_blank" rel="noopener">📦 Place des Libraires</a></li>
+      <li><a href="https://www.librairies-alip.fr/" target="_blank" rel="noopener">📦 Librairies Alip</a></li>
+    </ul>
+    <p class="f-h" style="margin-top:1.2rem;">Nous suivre</p>
+    <ul class="f-links">
+      <li><a href="https://www.facebook.com/librairielespritlarge" target="_blank" rel="noopener">📘 Facebook</a></li>
+      <li><a href="https://www.instagram.com/librairie_lesprit_large/" target="_blank" rel="noopener">📷 Instagram</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="site-footer-bottom">© 2026 L'Esprit Large · Librairie indépendante depuis 2006</div>
+
+<script>
+var GH_OWNER = 'lespritlarge';
+var GH_REPO  = 'lespritlarge.github.io';
+var FORMSPREE = 'https://formspree.io/f/mvzwkqzn';
+var SHEET_URL = 'https://script.google.com/macros/s/AKfycbw8MPZLzh4P_ZWM5GSdTy07KNTFfcU_pESjjUeVWhnaCyUHNcCL7RF7vnbh0zEqq7mUYQ/exec';
+
+var ROMANS = [];
+var classement = []; // indices dans ROMANS, dans l'ordre choisi
+
+var dragSrcIdx = null;
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 3200);
+}
+
+/* ── Déplacer un roman dans le classement ── */
+function moveUp(idx) {
+  if (idx <= 0) return;
+  var tmp = classement[idx];
+  classement[idx] = classement[idx - 1];
+  classement[idx - 1] = tmp;
+  render();
+}
+function moveDown(idx) {
+  if (idx >= classement.length - 1) return;
+  var tmp = classement[idx];
+  classement[idx] = classement[idx + 1];
+  classement[idx + 1] = tmp;
+  render();
+}
+
+/* ── Drag & drop (desktop) ── */
+function onDragStart(e, idx) {
+  dragSrcIdx = idx;
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', idx);
+  setTimeout(function() {
+    var items = document.querySelectorAll('.ranking-item');
+    if (items[idx]) items[idx].classList.add('dragging');
+  }, 0);
+}
+function onDragEnd(e, idx) {
+  document.querySelectorAll('.ranking-item').forEach(function(el) {
+    el.classList.remove('dragging', 'drag-over');
+  });
+  dragSrcIdx = null;
+}
+function onDragOver(e, idx) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  var items = document.querySelectorAll('.ranking-item');
+  items.forEach(function(el) { el.classList.remove('drag-over'); });
+  if (dragSrcIdx !== null && dragSrcIdx !== idx) {
+    items[idx].classList.add('drag-over');
+  }
+}
+function onDrop(e, idx) {
+  e.preventDefault();
+  if (dragSrcIdx === null || dragSrcIdx === idx) return;
+  var item = classement.splice(dragSrcIdx, 1)[0];
+  classement.splice(idx, 0, item);
+  dragSrcIdx = null;
+  render();
+}
+
+/* ── Touch drag (mobile) ── */
+var touchSrcIdx = null;
+var touchClone = null;
+var touchStartY = 0;
+var touchItems = [];
+
+function onTouchStart(e, idx) {
+  var touch = e.touches[0];
+  touchSrcIdx = idx;
+  touchStartY = touch.clientY;
+  touchItems = Array.from(document.querySelectorAll('.ranking-item'));
+
+  // Créer un clone visuel
+  var src = touchItems[idx];
+  touchClone = src.cloneNode(true);
+  touchClone.style.position = 'fixed';
+  touchClone.style.zIndex = '9000';
+  touchClone.style.width = src.offsetWidth + 'px';
+  touchClone.style.opacity = '.85';
+  touchClone.style.pointerEvents = 'none';
+  touchClone.style.boxShadow = '0 8px 28px rgba(0,0,0,.25)';
+  touchClone.style.transform = 'scale(1.03)';
+  touchClone.style.left = src.getBoundingClientRect().left + 'px';
+  touchClone.style.top = touch.clientY - 40 + 'px';
+  document.body.appendChild(touchClone);
+
+  src.classList.add('dragging');
+  e.preventDefault();
+}
+
+function onTouchMove(e) {
+  if (touchSrcIdx === null || !touchClone) return;
+  var touch = e.touches[0];
+  touchClone.style.top = touch.clientY - 40 + 'px';
+
+  // Trouver l'élément sous le doigt
+  touchItems.forEach(function(el) { el.classList.remove('drag-over'); });
+  var target = document.elementFromPoint(touch.clientX, touch.clientY);
+  if (target) {
+    var item = target.closest('.ranking-item');
+    if (item) {
+      var targetIdx = parseInt(item.dataset.idx);
+      if (!isNaN(targetIdx) && targetIdx !== touchSrcIdx) {
+        item.classList.add('drag-over');
+      }
+    }
+  }
+  e.preventDefault();
+}
+
+function onTouchEnd(e) {
+  if (touchSrcIdx === null) return;
+  if (touchClone) {
+    touchClone.remove();
+    touchClone = null;
+  }
+
+  // Trouver la cible
+  var overItem = document.querySelector('.ranking-item.drag-over');
+  if (overItem) {
+    var targetIdx = parseInt(overItem.dataset.idx);
+    if (!isNaN(targetIdx) && targetIdx !== touchSrcIdx) {
+      var item = classement.splice(touchSrcIdx, 1)[0];
+      classement.splice(targetIdx, 0, item);
+    }
+  }
+
+  document.querySelectorAll('.ranking-item').forEach(function(el) {
+    el.classList.remove('dragging', 'drag-over');
+  });
+  touchSrcIdx = null;
+  touchItems = [];
+  render();
+}
+
+/* ── Rendu ── */
+function render() {
+  var list = document.getElementById('rankingList');
+  if (!ROMANS.length) {
+    list.innerHTML = '<p style="text-align:center;font-style:italic;color:var(--ink-soft);padding:2rem;">Aucun roman en lice pour le moment.</p>';
+    return;
+  }
+
+  document.getElementById('totalRomans').textContent = ROMANS.length;
+
+  list.innerHTML = classement.map(function(romanIdx, pos) {
+    var r = ROMANS[romanIdx];
+    var rank = pos + 1;
+    var rankClass = rank <= 3 ? 'rank-' + rank : 'rank-other';
+
+    var coverHtml = r.couverture
+      ? '<img class="rank-cover" src="' + r.couverture + '" alt="' + (r.titre || '') + '" onerror="this.outerHTML=\'<div class=rank-cover-ph>📖</div>\'" />'
+      : '<div class="rank-cover-ph">📖</div>';
+
+    var medalEmoji = '';
+    if (rank === 1) medalEmoji = '🥇 ';
+    else if (rank === 2) medalEmoji = '🥈 ';
+    else if (rank === 3) medalEmoji = '🥉 ';
+
+    return '<div class="ranking-item ' + rankClass + '" data-idx="' + pos + '" draggable="true"'
+      + ' ondragstart="onDragStart(event,' + pos + ')"'
+      + ' ondragend="onDragEnd(event,' + pos + ')"'
+      + ' ondragover="onDragOver(event,' + pos + ')"'
+      + ' ondrop="onDrop(event,' + pos + ')"'
+      + ' ontouchstart="onTouchStart(event,' + pos + ')"'
+      + '>'
+      + '<div class="rank-badge"><span>' + medalEmoji + rank + '</span><span class="rank-label">' + ordinal(rank) + '</span></div>'
+      + '<div class="drag-handle" title="Glisser pour déplacer">⠿</div>'
+      + '<div class="rank-cover-wrap">' + coverHtml + '</div>'
+      + '<div class="rank-info">'
+      + '<div class="rank-titre">' + (r.titre || '') + '</div>'
+      + '<div class="rank-auteur">' + (r.auteur || '') + '</div>'
+      + (r.editeur ? '<div class="rank-editeur">' + r.editeur + '</div>' : '')
+      + '</div>'
+      + '<div class="rank-arrows">'
+      + '<button class="rank-arrow" title="Monter"' + (pos === 0 ? ' disabled' : '') + ' onclick="event.stopPropagation();moveUp(' + pos + ')">▲</button>'
+      + '<button class="rank-arrow" title="Descendre"' + (pos === classement.length - 1 ? ' disabled' : '') + ' onclick="event.stopPropagation();moveDown(' + pos + ')">▼</button>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+
+  // Récap
+  var recap = document.getElementById('voteRecap');
+  recap.innerHTML = classement.map(function(romanIdx, pos) {
+    var r = ROMANS[romanIdx];
+    var rank = pos + 1;
+    return '<div class="vote-recap-item"><span class="vote-recap-rank">' + rank + '.</span> <span class="vote-recap-titre">' + r.titre + '</span></div>';
+  }).join('');
+
+  // Ajouter les listeners touch sur les nouveaux éléments
+  document.querySelectorAll('.ranking-item').forEach(function(el) {
+    el.addEventListener('touchmove', onTouchMove, { passive: false });
+    el.addEventListener('touchend', onTouchEnd);
+  });
+}
+
+function ordinal(n) {
+  if (n === 1) return '1er';
+  return n + 'e';
+}
+
+/* ── Chargement ── */
+async function charger() {
+  try {
+    var r = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/vote-romans.json?ref=main&_=' + Date.now(), {
+      headers: { 'Accept': 'application/vnd.github+json' }
+    });
+    if (r.ok) {
+      var meta = await r.json();
+      var data = JSON.parse(decodeURIComponent(escape(atob(meta.content.replace(/\n/g, '')))));
+      ROMANS = data.romans || [];
+      if (data.titre) {
+        document.getElementById('voteTitle').textContent = data.titre;
+        document.title = data.titre + " — L'Esprit Large";
+      }
+      if (data.intro) document.getElementById('voteIntro').textContent = data.intro;
+
+      var ouvert = data.ouvert !== false;
+      if (!ouvert) {
+        document.getElementById('voteClosMsg').style.display = 'block';
+        document.getElementById('voteRulesBlock').style.display = 'none';
+        document.getElementById('rankingList').style.display = 'none';
+        document.getElementById('voteForm').style.display = 'none';
+        document.getElementById('progressBar').style.display = 'none';
+        return;
+      }
+
+      // Initialiser le classement dans l'ordre du JSON (l'utilisateur réorganise)
+      classement = ROMANS.map(function(_, i) { return i; });
+    }
+  } catch(e) {}
+  render();
+}
+
+/* ── Envoi du vote ── */
+async function envoyerVote() {
+  var nom = document.getElementById('vNom').value.trim();
+  var prenom = document.getElementById('vPrenom').value.trim();
+  var comment = document.getElementById('vComment').value.trim();
+
+  if (!ROMANS.length) { showToast('⚠️ Aucun roman à classer.'); return; }
+  if (!nom || !prenom) { showToast('⚠️ Renseignez votre nom et prénom.'); return; }
+
+  var btn = document.getElementById('btnVote');
+  btn.textContent = '⏳ Envoi…'; btn.disabled = true;
+
+  // Construire le classement avec points inversés (1er = N pts, dernier = 1 pt)
+  var nbRomans = ROMANS.length;
+  var choix = classement.map(function(romanIdx, pos) {
+    var r = ROMANS[romanIdx];
+    return {
+      rang: pos + 1,
+      points: nbRomans - pos,
+      id: r.id || r.titre,
+      titre: r.titre,
+      auteur: r.auteur
+    };
+  });
+
+  var vote = {
+    id: Date.now(),
+    date: new Date().toISOString(),
+    nom: nom,
+    prenom: prenom,
+    commentaire: comment,
+    type: 'premier_roman',
+    classement: choix
+  };
+
+  var saved = false;
+
+  // Sauvegarde GitHub (si token présent)
+  var token = localStorage.getItem('el_gh_token');
+  if (token) {
+    try {
+      var existant = { votes: [] };
+      var rd = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/votes-roman.json?ref=main&_=' + Date.now(), {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      });
+      var sha = null;
+      if (rd.ok) {
+        var m = await rd.json();
+        sha = m.sha;
+        existant = JSON.parse(decodeURIComponent(escape(atob(m.content.replace(/\n/g, '')))));
+      }
+      existant.votes = existant.votes || [];
+      existant.votes.unshift(vote);
+      var content = btoa(unescape(encodeURIComponent(JSON.stringify(existant, null, 2))));
+      var body = { message: 'Vote Premier Roman de ' + prenom + ' ' + nom, content: content };
+      if (sha) body.sha = sha;
+      var wr = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/votes-roman.json', {
+        method: 'PUT',
+        headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      saved = wr.ok || wr.status === 201;
+    } catch(e) {}
+  }
+
+  // Envoi vers Google Sheet
+  try {
+    var classementTxt = choix.map(function(c) { return c.rang + '. ' + c.titre + ' (' + c.points + ' pts)'; }).join(', ');
+    await fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        nom: prenom + ' ' + nom,
+        email: '',
+        lieu: 'Vote Premier Roman',
+        commentaire: comment,
+        choix: choix.map(function(c) { return { titre: c.titre, auteur: c.auteur, points: c.points }; })
+      })
+    });
+    saved = true;
+  } catch(e) {}
+
+  // Fallback Formspree
+  try {
+    var classementMail = choix.map(function(c) { return c.rang + '. ' + c.titre + ' (' + c.auteur + ') — ' + c.points + ' pts'; }).join('\n');
+    var fr = await fetch(FORMSPREE, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: '🗳️ Vote Premier Roman de ' + prenom + ' ' + nom,
+        nom: prenom + ' ' + nom,
+        commentaire: comment,
+        classement: classementMail
+      })
+    });
+    var fd = await fr.json();
+    if (fd.ok || fd.next) saved = true;
+  } catch(e) {}
+
+  btn.textContent = '🗳️ Envoyer mon classement'; btn.disabled = false;
+
+  if (saved) {
+    document.getElementById('rankingList').style.display = 'none';
+    document.getElementById('voteForm').style.display = 'none';
+    document.getElementById('voteRulesBlock').style.display = 'none';
+    document.getElementById('progressBar').style.display = 'none';
+    document.getElementById('voteMerci').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showToast("⚠️ Erreur lors de l'envoi. Réessayez ou contactez la librairie.");
+  }
+}
+
+charger();
+</script>
+</body>
+</html>
