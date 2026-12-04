@@ -723,7 +723,16 @@
     <img src="images/logo.png" alt="L'Esprit Large" onerror="this.style.display='none'" />
     <span class="nav-logo-text">L'<em>Esprit</em> Large</span>
   </a>
-  <ul class="nav-links"></ul>
+  <ul class="nav-links">
+    <li><a href="https://esprit-large.com/catalogue.html">Catalogue</a></li>
+    <li><a href="https://esprit-large.com/coups.html">❤️ Coups de cœur</a></li>
+    <li><a href="https://esprit-large.com/evenements.html">Événements</a></li>
+    <li><a href="https://esprit-large.com/blog.html">Blog</a></li>
+    <li><a href="https://esprit-large.com/avisdetempete.html">🌊 Avis de Tempête</a></li>
+    <li><a href="https://esprit-large.com/escapades.html">🧳 Escapades</a></li>
+    <li><a href="https://esprit-large.com/prix.html">🏆 Nos Prix</a></li>
+    <li><a href="https://esprit-large.com/a-propos.html">À propos</a></li>
+  </ul>
 </nav>
 
 <!-- HERO -->
@@ -939,12 +948,7 @@ async function chargerAvent() {
     }
     document.getElementById('avBtn').textContent = auj.getDate() <= 24 ? 'Ouvrir la case n° ' + jour : 'Revoir le calendrier';
     document.getElementById('avent-home').style.display = 'block';
-    // Lien dans le menu et le pied de page
-    document.querySelectorAll('.nav-links, .f-links').forEach(function(ul) {
-      var li = document.createElement('li');
-      li.innerHTML = '<a href="https://esprit-large.com/avent.html">🎄 Avent</a>';
-      var ref = ul.children[2]; ul.insertBefore(li, ref || null);
-    });
+    // Lien Avent géré par nav.js désormais
   } catch (e) {}
 }
 
@@ -1160,7 +1164,16 @@ chargerBlog();
   </div>
   <div>
     <p class="f-h">Navigation</p>
-    <ul class="f-links"></ul>
+    <ul class="f-links">
+      <li><a href="https://esprit-large.com/catalogue.html">Catalogue</a></li>
+      <li><a href="https://esprit-large.com/coups.html">❤️ Coups de cœur</a></li>
+      <li><a href="https://esprit-large.com/evenements.html">Événements</a></li>
+      <li><a href="https://esprit-large.com/blog.html">Blog</a></li>
+      <li><a href="https://esprit-large.com/avisdetempete.html">🌊 Avis de Tempête</a></li>
+      <li><a href="https://esprit-large.com/escapades.html">Les Escapades</a></li>
+      <li><a href="https://esprit-large.com/prix.html">🏆 Nos Prix</a></li>
+      <li><a href="https://esprit-large.com/a-propos.html">À propos</a></li>
+    </ul>
   </div>
   <div>
     <p class="f-h">Commander en ligne</p>
