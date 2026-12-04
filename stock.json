@@ -126487,9 +126487,10 @@
       "genre": "Poche - Littérature",
       "langue": "Français",
       "prix": "11.95€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9791038704145/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9791038704145-1796382651377.png",
       "stock": 1,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9782754847841",
@@ -244139,9 +244140,10 @@
       "genre": "",
       "langue": "Français",
       "prix": "",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782266340991/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782266340991-1796382664851.png",
       "stock": 0,
-      "statut": "a_commander"
+      "statut": "a_commander",
+      "edite_manuellement": true
     },
     {
       "ean": "9782330215637",
