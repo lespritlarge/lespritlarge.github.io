@@ -3312,9 +3312,9 @@ var Navigation = (function() {
       function(m, open, inner, close) { modified = true; return open + close; }
     );
 
-    // 3) Ajouter <script src="nav.js"></script> juste avant </body> si absent
+    // 3) Ajouter nav.js juste avant la fermeture du body si absent
     if (html.indexOf('nav.js') === -1) {
-      html = html.replace('</body>', '<script src="nav.js"></script>\n</body>');
+      html = html.replace('<' + '/body>', '<script src="nav.js"><' + '/script>\n<' + '/body>');
       modified = true;
     }
 
