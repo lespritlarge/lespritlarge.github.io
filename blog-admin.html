@@ -655,7 +655,10 @@ details[open] .rblock summary::before{transform:rotate(90deg);}
       <span id="avCompte" style="font-size:.78rem;color:var(--soft);"></span>
     </div>
     <div id="avListe"></div>
-    <button onclick="Avent.sauvegarder()" class="btn-save" style="margin:1rem 0 2rem;max-width:340px;">💾 Publier le calendrier</button>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin:1rem 0 2rem;">
+      <button onclick="Avent.sauvegarder()" class="btn-save" style="max-width:340px;">💾 Publier le calendrier</button>
+      <button onclick="Avent.rafraichirCouvertures()" style="background:#e67e22;color:#fff;border:none;border-radius:3px;padding:.5rem 1.1rem;font-size:.75rem;font-weight:700;cursor:pointer;">🔄 Rafraîchir couvertures depuis le stock</button>
+    </div>
   </div>
 </div>
 
@@ -3495,7 +3498,25 @@ const Avent = (function() {
     const ok = await ghWrite('avent.json', obj, '🎄 Calendrier de l\'Avent : ' + Object.keys(out).length + ' case(s)');
     if (ok) toast('🎄 Calendrier publié ! Visible dans une minute environ.');
   }
-  return { charger, chercher, choisir, maj, vider, sauvegarder };
+  async function rafraichirCouvertures() {
+    const s = await chargerStock();
+    if (!s || !Object.keys(s).length) { toast('Impossible de charger le stock.'); return; }
+    var n = 0;
+    Object.keys(jours).forEach(function(j) {
+      var c = jours[j];
+      if (!c || !c.ean) return;
+      var livre = s[c.ean];
+      if (livre && livre.couverture && livre.couverture !== c.couverture) {
+        c.couverture = livre.couverture;
+        n++;
+      }
+    });
+    dessiner();
+    if (n) toast(n + ' couverture' + (n>1?'s':'') + ' mise' + (n>1?'s':'') + ' à jour. Pensez à publier !');
+    else toast('Toutes les couvertures sont déjà à jour.');
+  }
+
+  return { charger, chercher, choisir, maj, vider, sauvegarder, rafraichirCouvertures };
 })();
 </script>
 </body>

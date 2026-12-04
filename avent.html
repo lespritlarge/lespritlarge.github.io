@@ -138,7 +138,29 @@
 var RAW = 'https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/';
 var NB_JOURS = 24;
 var MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-var data = { jours: {} }, ouverts = {}, annee;
+var data = { jours: {} }, ouverts = {}, annee, stockCache = null;
+
+/* Charge le stock pour fallback couvertures */
+function chargerStock() {
+  if (stockCache) return Promise.resolve(stockCache);
+  return fetch('stock.json?t=' + Date.now()).then(function(r) { return r.json(); }).then(function(d) { stockCache = d; return d; }).catch(function() { return {}; });
+}
+
+/* Essaie l'URL principale, sinon cherche dans le stock */
+function setCouverture(img, url, ean, onFail) {
+  img.onerror = function() {
+    if (ean) {
+      chargerStock().then(function(s) {
+        var livre = s[ean];
+        if (livre && livre.couverture && livre.couverture !== url) {
+          img.onerror = function() { if (onFail) onFail(); };
+          img.src = livre.couverture;
+        } else { if (onFail) onFail(); }
+      });
+    } else { if (onFail) onFail(); }
+  };
+  img.src = url + (url.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now();
+}
 
 /* Date du jour. Pour tester : avent.html?date=2026-12-10 */
 function aujourdhui() {
@@ -183,11 +205,23 @@ function dessiner() {
     var deja = libre && ouverts[j];
     b.className = 'case' + (!libre ? ' verrouille' : '') + (libre && j === max && max < NB_JOURS ? ' aujourdhui' : '') + (deja ? ' ouvert' : '');
     b.setAttribute('aria-label', 'Case ' + j + (libre ? '' : ' (pas encore ouverte)'));
-    if (deja && c && c.couverture) {
-      var img = document.createElement('img');
-      img.src = c.couverture + (c.couverture.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now(); img.alt = '';
-      img.onerror = function() { img.remove(); b.classList.add('sans-couv'); };
+    if (deja && c && (c.couverture || c.ean)) {
+      var img = document.createElement('img'); img.alt = '';
       b.appendChild(img);
+      (function(im, btn, caseData) {
+        var url = caseData.couverture;
+        if (url) {
+          setCouverture(im, url, caseData.ean, function() { im.remove(); btn.classList.add('sans-couv'); });
+        } else {
+          // Pas de couverture dans avent.json, chercher dans le stock
+          chargerStock().then(function(s) {
+            var livre = s[caseData.ean];
+            if (livre && livre.couverture) {
+              setCouverture(im, livre.couverture, null, function() { im.remove(); btn.classList.add('sans-couv'); });
+            } else { im.remove(); btn.classList.add('sans-couv'); }
+          });
+        }
+      })(img, b, c);
     } else if (deja) { b.classList.add('sans-couv'); }
     var n = document.createElement('span'); n.className = 'num'; n.textContent = j; b.appendChild(n);
     b.onclick = function() { cliquer(j, b); };
@@ -227,10 +261,19 @@ function montrer(j, c) {
     document.getElementById('mCitation').textContent = c.citation ? '« ' + c.citation + ' »' : '';
     document.getElementById('mCitation').style.display = c.citation ? '' : 'none';
     document.getElementById('mLibraire').textContent = c.libraire ? '— ' + c.libraire : '';
-    if (c.couverture) {
-      var img = document.createElement('img'); img.src = c.couverture + (c.couverture.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now(); img.alt = 'Couverture de ' + c.titre;
-      img.onerror = function() { couv.textContent = '📖'; };
+    if (c.couverture || c.ean) {
+      var img = document.createElement('img'); img.alt = 'Couverture de ' + c.titre;
       couv.appendChild(img);
+      if (c.couverture) {
+        setCouverture(img, c.couverture, c.ean, function() { couv.textContent = '📖'; });
+      } else {
+        chargerStock().then(function(s) {
+          var livre = s[c.ean];
+          if (livre && livre.couverture) {
+            setCouverture(img, livre.couverture, null, function() { couv.textContent = '📖'; });
+          } else { couv.textContent = '📖'; }
+        });
+      }
     } else couv.textContent = '📖';
     cata.style.display = '';
     cata.href = 'catalogue.html?q=' + encodeURIComponent(c.ean || c.titre);
