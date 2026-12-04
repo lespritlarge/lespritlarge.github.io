@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-04T13:23:39.668Z",
+  "mis_a_jour": "2026-12-04T13:28:05.324Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -83,6 +83,14 @@
       "couverture": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1763717648i/242053744.jpg",
       "citation": "Un trio amoureux à Venise au XVIIIème siècle... Déliceux et délicat comme un bonbon",
       "libraire": "Nadine"
+    },
+    "11": {
+      "ean": "9782226504814",
+      "titre": "SEPT JOURS ET UNE VIE",
+      "auteur": "Patricia Finn",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782226504814-1793279283352.png",
+      "citation": "Une histoire de seconde chances racontée avec humour et émotion.",
+      "libraire": ""
     }
   }
 }
