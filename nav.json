@@ -1,11 +1,48 @@
 [
-  {"label":"Catalogue","href":"catalogue.html","emoji":""},
-  {"label":"Coups de cœur","href":"coups.html","emoji":"❤️"},
-  {"label":"Événements","href":"evenements.html","emoji":""},
-  {"label":"Blog","href":"blog.html","emoji":""},
-  {"label":"Avis de Tempête","href":"avisdetempete.html","emoji":"🌊"},
-  {"label":"Escapades","href":"escapades.html","emoji":"🧳"},
-  {"label":"Nos Prix","href":"prix.html","emoji":"🏆"},
-  {"label":"Avent","href":"avent.html","emoji":"🎄","saisonnier":true},
-  {"label":"À propos","href":"a-propos.html","emoji":""}
+  {
+    "label": "Catalogue",
+    "href": "catalogue.html",
+    "emoji": ""
+  },
+  {
+    "label": "Coups de cœur",
+    "href": "coups.html",
+    "emoji": "❤️"
+  },
+  {
+    "label": "Événements",
+    "href": "evenements.html",
+    "emoji": ""
+  },
+  {
+    "label": "Blog",
+    "href": "blog.html",
+    "emoji": ""
+  },
+  {
+    "label": "Avis de Tempête",
+    "href": "avisdetempete.html",
+    "emoji": "🌊"
+  },
+  {
+    "label": "Escapades",
+    "href": "escapades.html",
+    "emoji": "🧳"
+  },
+  {
+    "label": "Nos Prix",
+    "href": "prix.html",
+    "emoji": "🏆"
+  },
+  {
+    "label": "Avent",
+    "href": "avent.html",
+    "emoji": "🎄",
+    "saisonnier": true
+  },
+  {
+    "label": "À propos",
+    "href": "a-propos.html",
+    "emoji": ""
+  }
 ]
