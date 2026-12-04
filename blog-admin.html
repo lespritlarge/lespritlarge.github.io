@@ -167,6 +167,7 @@ details[open] .rblock summary::before{transform:rotate(90deg);}
     <button class="tab" onclick="switchTab('reservations',this)">📋 Réservations <span id="reservBadge" style="background:#c0392b;color:#fff;border-radius:50%;padding:.1rem .45rem;font-size:.7rem;margin-left:.3rem;display:none;">0</span></button>
     <button class="tab" onclick="switchTab('commentaires',this)">💬 Commentaires <span id="comBadge" style="background:#c0392b;color:#fff;border-radius:50%;padding:.1rem .45rem;font-size:.7rem;margin-left:.3rem;display:none;">0</span></button>
     <button class="tab" onclick="switchTab('votes',this)">🗳️ Votes BD</button>
+    <button class="tab" onclick="switchTab('votesroman',this)">📖 Votes Roman</button>
     <button class="tab" onclick="switchTab('avent',this)">🎄 Avent</button>
   </div>
 
@@ -592,6 +593,50 @@ details[open] .rblock summary::before{transform:rotate(90deg);}
   </div>
 </div>
 
+<!-- PANEL VOTES ROMAN -->
+<div class="panel" id="panel-votesroman">
+  <div style="padding:2rem;background:var(--warm);width:100%;overflow-y:auto;">
+    <div class="fhead">📖 Votes Premier Roman</div>
+
+    <!-- Statut du vote roman -->
+    <div id="vrStatutBar" style="border-radius:6px;padding:1rem 1.4rem;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;box-shadow:0 2px 12px rgba(30,10,10,.07);">
+      <div>
+        <span id="vrStatutLabel" style="font-family:Raleway,sans-serif;font-weight:700;font-size:.9rem;">—</span>
+        <div id="vrStatutDesc" style="font-family:Lora,serif;font-size:.8rem;color:var(--soft);margin-top:.15rem;"></div>
+      </div>
+      <div style="display:flex;gap:.6rem;">
+        <button id="btnVrToggle" onclick="VotesRoman.toggleOuvert()" style="border:none;border-radius:3px;padding:.5rem 1.1rem;font-size:.75rem;font-weight:700;cursor:pointer;">—</button>
+        <button onclick="VotesRoman.nouvelleEdition()" style="background:none;border:1.5px solid rgba(92,26,26,.25);color:var(--wood);border-radius:3px;padding:.5rem 1.1rem;font-size:.75rem;font-weight:700;cursor:pointer;">🔄 Nouvelle édition</button>
+      </div>
+    </div>
+
+    <!-- Config du vote roman -->
+    <div style="background:#fff;border-radius:6px;padding:1.4rem 1.6rem;margin-bottom:1.5rem;box-shadow:0 2px 12px rgba(30,10,10,.07);">
+      <div style="font-family:Raleway,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wood);margin-bottom:1rem;">Configuration</div>
+      <div class="f"><label>Titre de la page</label><input type="text" id="vrTitre" placeholder="Prix du Premier Roman 2026"/></div>
+      <div class="f"><label>Sous-titre</label><input type="text" id="vrIntro" placeholder="Classez les romans de votre préféré à votre moins préféré."/></div>
+    </div>
+
+    <!-- Romans en lice -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+      <div style="font-family:Raleway,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wood);">Romans en lice</div>
+      <button onclick="VotesRoman.ajouterRoman()" style="background:var(--wood);color:#fff;border:none;border-radius:3px;padding:.4rem .9rem;font-size:.72rem;font-weight:700;cursor:pointer;">+ Ajouter un roman</button>
+    </div>
+    <div id="vrRomanList" style="display:flex;flex-direction:column;gap:.8rem;margin-bottom:1rem;"></div>
+    <button onclick="VotesRoman.sauvegarderRomans()" class="btn-save" style="margin-bottom:2rem;">💾 Publier la liste des romans</button>
+
+    <!-- Résultats roman -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;border-top:1px solid rgba(92,26,26,.1);padding-top:1.5rem;">
+      <div style="font-family:Raleway,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wood);">Résultats & votants</div>
+      <div style="display:flex;gap:.6rem;">
+        <button onclick="VotesRoman.charger()" style="background:none;border:1.5px solid rgba(92,26,26,.2);color:var(--wood);border-radius:3px;padding:.4rem .9rem;font-size:.72rem;font-weight:700;cursor:pointer;">↺ Charger votes GitHub</button>
+        <button onclick="VotesRoman.ajouterVoteManuel()" style="background:none;border:1.5px solid rgba(39,174,96,.4);color:#27ae60;border-radius:3px;padding:.4rem .9rem;font-size:.72rem;font-weight:700;cursor:pointer;">➕ Saisir un vote</button>
+      </div>
+    </div>
+    <div id="vrResultats"></div>
+  </div>
+</div>
+
 <!-- PANEL AVENT -->
 <div class="panel" id="panel-avent">
   <div style="padding:2rem;background:var(--warm);width:100%;overflow-y:auto;">
@@ -670,6 +715,7 @@ function switchTab(name, el) {
     if (name === 'reservations') Reservations.charger();
     if (name === 'commentaires') Commentaires.charger();
   if (name === 'votes') Votes.chargerSheet();
+    if (name === 'votesroman') VotesRoman.charger();
     if (name === 'coups')    Coups.charger();
     if (name === 'avent')    Avent.charger();
   }
@@ -2735,6 +2781,314 @@ var Votes = (function() {
   }
 
   return { charger: charger, chargerSheet: chargerSheet, chargerBds: chargerBds, ajouterBD: ajouterBD, maj: maj, supprimerBD: supprimerBD, sauvegarderBds: sauvegarderBds, supprimerVote: supprimerVote, ajouterVoteManuel: ajouterVoteManuel, toggleOuvert: toggleOuvert, nouvelleEdition: nouvelleEdition };
+})();
+
+// ═══════════════════════════════════════════════════
+// MODULE VOTES PREMIER ROMAN (classement)
+// ═══════════════════════════════════════════════════
+var VotesRoman = (function() {
+  var romans = [];
+  var votes = [];
+  var config = { titre: '', intro: '', ouvert: true };
+
+  function uid() { return 'rom' + Date.now() + Math.floor(Math.random()*1000); }
+
+  function chargerRomans() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/vote-romans.json?ref=main&_=' + Date.now(), true);
+    xhr.setRequestHeader('Accept', 'application/vnd.github+json');
+    var token = getToken();
+    if (token) xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status === 200) {
+        try {
+          var meta = JSON.parse(xhr.responseText);
+          var data = JSON.parse(decodeURIComponent(escape(atob(meta.content.replace(/\n/g, '')))));
+          romans = data.romans || [];
+          config.titre = data.titre || '';
+          config.intro = data.intro || '';
+          config.ouvert = data.ouvert !== false;
+          var ti = document.getElementById('vrTitre');
+          var io = document.getElementById('vrIntro');
+          if (ti) ti.value = config.titre;
+          if (io) io.value = config.intro;
+        } catch(e) { romans = []; config.ouvert = true; }
+      }
+      renderStatutBar();
+      renderRomans();
+    };
+    xhr.send();
+  }
+
+  function renderStatutBar() {
+    var label = document.getElementById('vrStatutLabel');
+    var desc = document.getElementById('vrStatutDesc');
+    var bar = document.getElementById('vrStatutBar');
+    var btn = document.getElementById('btnVrToggle');
+    if (!label || !bar || !btn) return;
+    if (config.ouvert) {
+      label.textContent = '🟢 Vote ouvert';
+      desc.textContent = 'Les visiteurs peuvent voter sur vote-roman.html.';
+      bar.style.background = '#e9f6ec';
+      btn.textContent = '🔒 Clôturer le vote';
+      btn.style.background = '#c0392b';
+      btn.style.color = '#fff';
+    } else {
+      label.textContent = '🔴 Vote clos';
+      desc.textContent = 'La page de vote affiche un message de clôture.';
+      bar.style.background = '#faecea';
+      btn.textContent = '🔓 Rouvrir le vote';
+      btn.style.background = '#27ae60';
+      btn.style.color = '#fff';
+    }
+  }
+
+  function toggleOuvert() {
+    config.ouvert = !config.ouvert;
+    var ti = document.getElementById('vrTitre');
+    var io = document.getElementById('vrIntro');
+    var data = {
+      titre: ti ? ti.value.trim() : config.titre,
+      intro: io ? io.value.trim() : config.intro,
+      ouvert: config.ouvert,
+      romans: romans.filter(function(r){ return (r.titre||'').trim(); })
+    };
+    ghWrite('vote-romans.json', data, config.ouvert ? '🔓 Réouverture vote roman' : '🔒 Clôture vote roman').then(function(ok) {
+      if (ok) {
+        toast(config.ouvert ? 'Vote roman rouvert !' : 'Vote roman clôturé.');
+        renderStatutBar();
+      } else {
+        config.ouvert = !config.ouvert;
+        toast('Erreur sauvegarde.');
+        renderStatutBar();
+      }
+    });
+  }
+
+  function nouvelleEdition() {
+    if (!confirm('Démarrer une nouvelle édition du Prix du Premier Roman ?\n\nCela va VIDER la liste des romans et remettre le vote sur "clos".\nLes anciens votes restent conservés dans votes-roman.json.')) return;
+    romans = [];
+    config.ouvert = false;
+    var ti = document.getElementById('vrTitre');
+    var io = document.getElementById('vrIntro');
+    var data = {
+      titre: ti ? ti.value.trim() : config.titre,
+      intro: io ? io.value.trim() : config.intro,
+      ouvert: false,
+      romans: []
+    };
+    ghWrite('vote-romans.json', data, '🔄 Nouvelle édition Premier Roman').then(function(ok) {
+      if (ok) {
+        toast('Nouvelle édition prête. Ajoutez vos romans puis rouvrez le vote.');
+        renderRomans();
+        renderStatutBar();
+      } else {
+        toast('Erreur sauvegarde.');
+      }
+    });
+  }
+
+  function renderRomans() {
+    var el = document.getElementById('vrRomanList');
+    if (!el) return;
+    if (!romans.length) {
+      el.innerHTML = '<p style="font-family:Lora,serif;font-style:italic;color:var(--soft);font-size:.88rem;">Aucun roman. Cliquez sur "Ajouter un roman".</p>';
+      return;
+    }
+    el.innerHTML = romans.map(function(r, i) {
+      return '<div style="display:flex;gap:.8rem;align-items:flex-start;background:#fff;border-radius:6px;padding:1rem;box-shadow:0 2px 8px rgba(30,10,10,.05);">'
+        + '<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;">'
+        + '<input type="text" value="' + (r.titre||'').replace(/"/g,"&quot;") + '" oninput="VotesRoman.maj(' + i + ',\'titre\',this.value)" placeholder="Titre" style="padding:.5rem;border:1.5px solid rgba(92,26,26,.2);border-radius:3px;font-size:.85rem;"/>'
+        + '<input type="text" value="' + (r.auteur||'').replace(/"/g,"&quot;") + '" oninput="VotesRoman.maj(' + i + ',\'auteur\',this.value)" placeholder="Auteur" style="padding:.5rem;border:1.5px solid rgba(92,26,26,.2);border-radius:3px;font-size:.85rem;"/>'
+        + '<input type="text" value="' + (r.editeur||'').replace(/"/g,"&quot;") + '" oninput="VotesRoman.maj(' + i + ',\'editeur\',this.value)" placeholder="Éditeur (facultatif)" style="padding:.5rem;border:1.5px solid rgba(92,26,26,.2);border-radius:3px;font-size:.85rem;"/>'
+        + '<input type="text" value="' + (r.couverture||'').replace(/"/g,"&quot;") + '" oninput="VotesRoman.maj(' + i + ',\'couverture\',this.value)" placeholder="URL couverture (facultatif)" style="padding:.5rem;border:1.5px solid rgba(92,26,26,.2);border-radius:3px;font-size:.85rem;"/>'
+        + '</div>'
+        + '<button onclick="VotesRoman.supprimerRoman(' + i + ')" style="background:none;border:1.5px solid rgba(192,57,43,.3);color:#c0392b;border-radius:3px;padding:.4rem .6rem;cursor:pointer;font-size:.8rem;">🗑</button>'
+        + '</div>';
+    }).join('');
+  }
+
+  function ajouterRoman() {
+    romans.push({ id: uid(), titre: '', auteur: '', editeur: '', couverture: '' });
+    renderRomans();
+  }
+
+  function maj(i, champ, val) {
+    if (romans[i]) romans[i][champ] = val;
+  }
+
+  function supprimerRoman(i) {
+    romans.splice(i, 1);
+    renderRomans();
+  }
+
+  function sauvegarderRomans() {
+    var ti = document.getElementById('vrTitre');
+    var io = document.getElementById('vrIntro');
+    var data = {
+      titre: ti ? ti.value.trim() : '',
+      intro: io ? io.value.trim() : '',
+      ouvert: config.ouvert,
+      romans: romans.filter(function(r){ return (r.titre||'').trim(); })
+    };
+    ghWrite('vote-romans.json', data, 'Maj liste romans vote').then(function(ok) {
+      if (ok) toast('Liste des romans publiée !');
+      else toast('Erreur sauvegarde.');
+    });
+  }
+
+  function charger() {
+    chargerRomans();
+    var el = document.getElementById('vrResultats');
+    if (el) el.innerHTML = '<p style="font-family:Lora,serif;font-style:italic;color:var(--soft);">⏳ Chargement des votes…</p>';
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/votes-roman.json?ref=main&_=' + Date.now(), true);
+    xhr.setRequestHeader('Accept', 'application/vnd.github+json');
+    var token = getToken();
+    if (token) xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState !== 4) return;
+      var el2 = document.getElementById('vrResultats');
+      if (!el2) return;
+      if (xhr.status !== 200) {
+        el2.innerHTML = '<p style="font-family:Lora,serif;font-style:italic;color:var(--soft);">Aucun vote pour le moment (fichier votes-roman.json absent).</p>';
+        return;
+      }
+      try {
+        var meta = JSON.parse(xhr.responseText);
+        var data = JSON.parse(decodeURIComponent(escape(atob(meta.content.replace(/\n/g, '')))));
+        votes = data.votes || [];
+        renderResultats();
+      } catch(e) {
+        el2.innerHTML = '<p style="color:#c0392b;">Erreur : ' + e.message + '</p>';
+      }
+    };
+    xhr.send();
+  }
+
+  function renderResultats() {
+    var el = document.getElementById('vrResultats');
+    if (!el) return;
+    if (!votes.length) {
+      el.innerHTML = '<p style="font-family:Lora,serif;font-style:italic;color:var(--soft);">Aucun vote pour le moment.</p>';
+      return;
+    }
+
+    // Classement par total de points (système inverse : 1er = max pts)
+    var totaux = {};
+    votes.forEach(function(v) {
+      (v.classement || []).forEach(function(c) {
+        var k = c.titre || c.id;
+        if (!totaux[k]) totaux[k] = { titre: c.titre, auteur: c.auteur || '', points: 0, votants: 0, rangs: [] };
+        totaux[k].points += (c.points || 0);
+        totaux[k].votants += 1;
+        if (c.rang) totaux[k].rangs.push(c.rang);
+      });
+    });
+    var classement = Object.keys(totaux).map(function(k){ return totaux[k]; }).sort(function(a,b){ return b.points - a.points; });
+
+    var html = '<div style="background:#fff;border-radius:6px;padding:1.4rem 1.6rem;margin-bottom:1.5rem;box-shadow:0 2px 12px rgba(30,10,10,.07);">';
+    html += '<div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:700;color:var(--wood-dark);margin-bottom:1rem;">🏆 Classement (' + votes.length + ' votant' + (votes.length>1?'s':'') + ')</div>';
+    classement.forEach(function(c, i) {
+      var medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.';
+      var rangMoyen = c.rangs.length ? (c.rangs.reduce(function(a,b){return a+b;},0)/c.rangs.length).toFixed(1) : '-';
+      html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(92,26,26,.06);">'
+        + '<span style="font-size:.92rem;"><strong>' + medal + '</strong> ' + c.titre + (c.auteur ? ' <span style="color:var(--soft);font-size:.8rem;">— ' + c.auteur + '</span>' : '') + '</span>'
+        + '<span style="font-family:Raleway,sans-serif;font-weight:700;color:var(--wood);">' + c.points + ' pts <span style="color:var(--soft);font-weight:400;font-size:.78rem;">(' + c.votants + ' vote' + (c.votants>1?'s':'') + ', rang moy. ' + rangMoyen + ')</span></span>'
+        + '</div>';
+    });
+    html += '</div>';
+
+    // Liste des votants
+    html += '<div style="font-family:Raleway,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wood);margin-bottom:1rem;">Détail des votants</div>';
+    votes.forEach(function(v, idx) {
+      var date = '';
+      try { date = v.date ? new Date(v.date).toLocaleString('fr-FR') : ''; } catch(e) {}
+      var classHtml = (v.classement || []).map(function(c) {
+        var badge = c.rang===1?'🥇':c.rang===2?'🥈':c.rang===3?'🥉':c.rang+'.';
+        return '<span style="display:inline-block;background:var(--cream);border-radius:3px;padding:.15rem .5rem;margin:.15rem;font-size:.8rem;">' + badge + ' ' + c.titre + ' <strong>' + c.points + 'pt' + (c.points>1?'s':'') + '</strong></span>';
+      }).join('');
+      html += '<div style="background:#fff;border-radius:6px;padding:1rem 1.3rem;margin-bottom:.8rem;box-shadow:0 2px 8px rgba(30,10,10,.05);">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem;">'
+        + '<div><strong style="font-family:Playfair Display,serif;color:var(--wood-dark);">' + (v.nom||'') + (v.prenom ? ' ' + v.prenom : '') + '</strong></div>'
+        + '<span style="color:var(--soft);font-size:.75rem;">' + date + '</span>'
+        + '</div>'
+        + '<div>' + classHtml + '</div>'
+        + (v.commentaire ? '<div style="font-family:Lora,serif;font-style:italic;font-size:.82rem;color:var(--soft);margin-top:.5rem;">&laquo; ' + v.commentaire + ' &raquo;</div>' : '')
+        + '<button onclick="VotesRoman.supprimerVote(' + idx + ')" style="background:none;border:1.5px solid rgba(192,57,43,.3);color:#c0392b;border-radius:3px;padding:.25rem .6rem;font-size:.7rem;cursor:pointer;margin-top:.6rem;">🗑 Supprimer ce vote</button>'
+        + '</div>';
+    });
+    el.innerHTML = html;
+  }
+
+  function supprimerVote(idx) {
+    if (!confirm('Supprimer ce vote ?')) return;
+    votes.splice(idx, 1);
+    ghWrite('votes-roman.json', { votes: votes }, 'Suppression vote roman').then(function(ok) {
+      if (ok) { toast('Vote supprimé.'); renderResultats(); }
+    });
+  }
+
+  function ajouterVoteManuel() {
+    if (!romans.length) {
+      toast('Chargement des romans...');
+      chargerRomans();
+      setTimeout(ajouterVoteManuel, 1200);
+      return;
+    }
+    var nom = prompt('Nom du votant :');
+    if (!nom) return;
+    var prenom = prompt('Prénom :') || '';
+    var comment = prompt('Commentaire (facultatif) :') || '';
+
+    // Afficher la liste et demander le classement rang par rang
+    var nbR = romans.length;
+    var liste = romans.map(function(r, i) { return (i+1) + '. ' + r.titre + ' — ' + r.auteur; }).join('\n');
+    alert('Romans en lice :\n' + liste + '\n\nVous allez saisir le classement du 1er au dernier.\nEntrez le numéro du roman pour chaque rang.');
+
+    var classement = [];
+    var restants = romans.map(function(r, i) { return i; }); // indices disponibles
+
+    for (var rang = 1; rang <= nbR; rang++) {
+      if (!restants.length) break;
+      var choixTxt = restants.map(function(idx) { return (idx+1) + '. ' + romans[idx].titre; }).join('\n');
+      var rep = prompt('Rang ' + rang + ' (meilleur) :\n\nRomans restants :\n' + choixTxt + '\n\nEntrez le numéro :', '');
+      if (rep === null) break;
+      var num = parseInt(rep, 10) - 1;
+      if (isNaN(num) || num < 0 || num >= romans.length || restants.indexOf(num) === -1) {
+        alert('Numéro invalide, rang ignoré.');
+        rang--; // retry this rank
+        continue;
+      }
+      var pts = nbR - rang + 1; // 1er = nbR pts, dernier = 1 pt
+      classement.push({
+        rang: rang,
+        points: pts,
+        id: romans[num].id,
+        titre: romans[num].titre,
+        auteur: romans[num].auteur
+      });
+      restants.splice(restants.indexOf(num), 1);
+    }
+
+    if (!classement.length) { toast('Aucun rang saisi, vote annulé.'); return; }
+
+    var vote = {
+      id: Date.now(),
+      date: new Date().toISOString(),
+      nom: nom, prenom: prenom, commentaire: comment,
+      type: 'premier_roman',
+      classement: classement
+    };
+    votes.unshift(vote);
+    ghWrite('votes-roman.json', { votes: votes }, 'Vote manuel roman : ' + nom).then(function(ok) {
+      if (ok) { toast('Vote ajouté !'); renderResultats(); }
+      else { votes.shift(); toast('Erreur sauvegarde.'); }
+    });
+  }
+
+  return { charger: charger, chargerRomans: chargerRomans, ajouterRoman: ajouterRoman, maj: maj, supprimerRoman: supprimerRoman, sauvegarderRomans: sauvegarderRomans, supprimerVote: supprimerVote, ajouterVoteManuel: ajouterVoteManuel, toggleOuvert: toggleOuvert, nouvelleEdition: nouvelleEdition };
 })();
 
 var Commentaires = (function() {
