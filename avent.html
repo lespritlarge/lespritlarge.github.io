@@ -185,7 +185,7 @@ function dessiner() {
     b.setAttribute('aria-label', 'Case ' + j + (libre ? '' : ' (pas encore ouverte)'));
     if (deja && c && c.couverture) {
       var img = document.createElement('img');
-      img.src = c.couverture; img.alt = '';
+      img.src = c.couverture + (c.couverture.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now(); img.alt = '';
       img.onerror = function() { img.remove(); b.classList.add('sans-couv'); };
       b.appendChild(img);
     } else if (deja) { b.classList.add('sans-couv'); }
@@ -228,7 +228,7 @@ function montrer(j, c) {
     document.getElementById('mCitation').style.display = c.citation ? '' : 'none';
     document.getElementById('mLibraire').textContent = c.libraire ? '— ' + c.libraire : '';
     if (c.couverture) {
-      var img = document.createElement('img'); img.src = c.couverture; img.alt = 'Couverture de ' + c.titre;
+      var img = document.createElement('img'); img.src = c.couverture + (c.couverture.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now(); img.alt = 'Couverture de ' + c.titre;
       img.onerror = function() { couv.textContent = '📖'; };
       couv.appendChild(img);
     } else couv.textContent = '📖';
@@ -256,7 +256,7 @@ function neige() {
   neige();
   annee = auj.getFullYear();
   try {
-    var r = await fetch(RAW + 'avent.json?t=' + Date.now());
+    var r = await fetch('avent.json?t=' + Date.now());
     if (r.ok) { data = await r.json(); if (data.annee) annee = data.annee; }
   } catch (e) {}
   if (!data.jours) data.jours = {};
