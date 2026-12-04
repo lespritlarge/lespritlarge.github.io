@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-04T12:27:43.669Z",
+  "mis_a_jour": "2026-12-04T13:23:39.668Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -51,6 +51,30 @@
       "couverture": "https://couverture.geobib.fr/api/v1/9791025207291/large",
       "citation": "Un livre à offrir à un compagnon de route.. Un joli cadeau",
       "libraire": "Nadine"
+    },
+    "7": {
+      "ean": "9782073162854",
+      "titre": "CHOSES QUE JE CROYAIS PERDUES",
+      "auteur": "Clémentine Mélois",
+      "couverture": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAAQMAAACQp+OdAAAAA1BMVEX///+nxBvIAAAAAXRSTlMAQObYZgAAAA9JREFUeNpjYBgFo4B8AAACQAAB4E0dRAAAAABJRU5ErkJggg==",
+      "citation": "Qui a dit que les ruptures devaient être compliquées ?",
+      "libraire": ""
+    },
+    "8": {
+      "ean": "9782324039119",
+      "titre": "CECI N'EST PAS UNE PRUNE",
+      "auteur": "Finn Ojari, Dan Ojari",
+      "couverture": "https://couverture.geobib.fr/api/v1/9782324039119/large",
+      "citation": "Mais alors c'est quoi ?",
+      "libraire": ""
+    },
+    "9": {
+      "ean": "9791040124795",
+      "titre": "VÅGOR",
+      "auteur": "Ulf Kvensler",
+      "couverture": "https://couverture.geobib.fr/api/v1/9791040124795/large",
+      "citation": "Un bon polar scandinave!",
+      "libraire": ""
     },
     "10": {
       "ean": "9782363392435",
