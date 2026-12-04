@@ -185951,13 +185951,14 @@
       "annee": "2026",
       "date_parution": "2026",
       "pages": "200",
-      "resume": "Présentation« C’est une histoire qui a commencé il y a exactement dix ans. Un coup de foudre, une collision avec un territoire qui a constitué un véritable événement dans mon existence. Après cette rencontre, je suis retournée plusieurs fois en Iran, puis j’y ai vécu, travaillé, aimé, souffert. L’Iran vit en moi comme une histoire d’amour tardive à laquelle rien ne me prédestinait. »L’Iran est souvent au cœur de l’actualité. Mais que sait-on vraiment de sa culture, de son histoire, du quotidien ",
+      "resume": "Présentation« C’est une histoire qui a commencé il y a exactement dix ans. Un coup de foudre, une collision avec un territoire qui a constitué un véritable événement dans mon existence. Après cette rencontre, je suis retournée plusieurs fois en Iran, puis j’y ai vécu, travaillé, aimé, souffert. L’Iran vit en moi comme une histoire d’amour tardive à laquelle rien ne me prédestinait. »L’Iran est souvent au cœur de l’actualité. Mais que sait-on vraiment de sa culture, de son histoire, du quotidien",
       "genre": "Littérature - Littérature française",
       "langue": "Français",
       "prix": "20.50€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782488557306/large",
+      "couverture": "https://images.centprod.com/3026900001000/66yE0fMOp2yqQnenAPnzWDIN6OshgBO4Dk_88x3gy9dBhJ7dwhSF8w-cover-large.jpg",
       "stock": 2,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9782386692239",
