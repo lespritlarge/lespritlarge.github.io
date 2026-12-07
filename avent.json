@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-04T13:31:29.755Z",
+  "mis_a_jour": "2026-12-07T11:07:17.842Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -56,7 +56,7 @@
       "ean": "9782073162854",
       "titre": "CHOSES QUE JE CROYAIS PERDUES",
       "auteur": "Clémentine Mélois",
-      "couverture": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAAQMAAACQp+OdAAAAA1BMVEX///+nxBvIAAAAAXRSTlMAQObYZgAAAA9JREFUeNpjYBgFo4B8AAACQAAB4E0dRAAAAABJRU5ErkJggg==",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782073162854-1796390659868.png",
       "citation": "Qui a dit que les ruptures devaient être compliquées ?",
       "libraire": ""
     },
@@ -96,7 +96,7 @@
       "ean": "9791040807087",
       "titre": "LA DRAGONNE ET LE DRÔLE",
       "auteur": "Damien Galisson, Inker Alex W",
-      "couverture": "https://couverture.geobib.fr/api/v1/9791040807087/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9791040807087-1796391059422.png",
       "citation": "Un récit médiéval fantastique au ton poétique et décalé servi par un travail graphique magnifique, tout à la plume sur du papier épais!",
       "libraire": ""
     }
