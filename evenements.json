@@ -1,5 +1,5 @@
 {
-  "mis_a_jour": "2026-11-09T14:45:38.508Z",
+  "mis_a_jour": "2026-12-07T12:36:19.835Z",
   "evenements": [
     {
       "titre": "Rencontre autour de la musique irlandaise",
@@ -758,20 +758,6 @@
       "fermeture": false,
       "id": "mw51s1y0_g_5",
       "date": "2026-12-16",
-      "recurrent": true,
-      "groupe_id": "mw51s1y0_g"
-    },
-    {
-      "titre": "Lectures d'Adel",
-      "time": "10h-12h30",
-      "type": "Lecture hebdo 📖",
-      "lieu": "Librairie L'Esprit Large",
-      "desc": "Les ADELs viennent lire des albums pour petits et grands enfants...",
-      "affiche": "images/evenements/affiche1793973902077.png",
-      "special": false,
-      "fermeture": false,
-      "id": "mw51s1y0_g_6",
-      "date": "2026-12-23",
       "recurrent": true,
       "groupe_id": "mw51s1y0_g"
     },
