@@ -81,6 +81,8 @@
     .btn-reserve.available{background:var(--wood);color:var(--cream);}
     .btn-reserve.available:hover{background:var(--wood-dark);}
     .btn-reserve.unavailable{background:#ddd;color:#999;cursor:not-allowed;}
+    .btn-reserve.commandable{background:var(--warm);color:var(--ink);cursor:pointer;}
+    .btn-reserve.commandable:hover{background:#d4c8b8;}
 
     .pagination{display:flex;justify-content:center;align-items:center;
       gap:0.5rem;padding:3rem 0 4rem;}
@@ -469,7 +471,7 @@ function analyserCategorie(b) {
 function construireFiltresCat() {
   const sel = document.getElementById('selectCat');
   const compte = {};
-  BOOKS.forEach(b => { if (b.famille && b.statut !== 'a_commander') compte[b.famille] = (compte[b.famille] || 0) + 1; });
+  BOOKS.forEach(b => { if (b.famille) compte[b.famille] = (compte[b.famille] || 0) + 1; });
   sel.innerHTML = '<option value="">Toutes les catégories</option>' +
     FAMILLES.filter(f => compte[f]).map(f =>
       '<option value="' + f.replace(/"/g, '&quot;') + '">' + f + ' (' + compte[f] + ')</option>').join('');
@@ -482,7 +484,7 @@ function construireSousFiltres() {
   if (currentFilter === 'Tous') { grp.style.display = 'none'; sel.innerHTML = ''; return; }
   const compte = {};
   BOOKS.forEach(b => {
-    if (b.famille === currentFilter && b.sousFamille && b.statut !== 'a_commander')
+    if (b.famille === currentFilter && b.sousFamille)
       compte[b.sousFamille] = (compte[b.sousFamille] || 0) + 1;
   });
   const noms = Object.keys(compte).sort((x, y) => x.localeCompare(y, 'fr'));
@@ -533,10 +535,10 @@ function normaliser(str) {
 
 function filterBooks() {
   const q = normaliser(document.getElementById('searchInput').value.trim());
-  // Par défaut exclure 'a_commander' — visible uniquement via filtre explicite
+  // Filtrage par disponibilité
   const basePool = currentDispoFilter === 'commande'
     ? BOOKS.filter(b => b.statut === 'a_commander')
-    : BOOKS.filter(b => b.statut !== 'a_commander');
+    : BOOKS;
   filtered = basePool;
   if (currentFilter !== 'Tous') filtered = filtered.filter(b => b.famille === currentFilter);
   if (currentSousFilter !== 'Tous') filtered = filtered.filter(b => b.sousFamille === currentSousFilter);
@@ -613,8 +615,8 @@ function renderPage() {
     const badge = b.fav        ? '<span class="book-badge badge-fav">❤ Coup de cœur</span>'
                 : isNew        ? '<span class="book-badge badge-new">✦ Nouveauté</span>'
                 : b.stock === 0 ? '<span class="book-badge badge-out">Commande</span>' : '';
-    const btnClass = b.stock > 0 ? 'available' : 'unavailable';
-    const btnLabel = b.stock > 0 ? '🛒 Réserver' : '📩 Me prévenir';
+    const btnClass = b.stock > 0 ? 'available' : 'commandable';
+    const btnLabel = b.stock > 0 ? '🛒 Réserver' : '📦 Commander';
     const imgHtml = b.cover
       ? '<img src="' + b.cover + '" alt="' + b.title.replace(/"/g,'&quot;') + '" loading="lazy"' +
         ' onerror="coverFallback(this)">' +
@@ -734,7 +736,7 @@ function openFiche(id) {
 
   const btnReserve = b.stock > 0
     ? '<button class="btn-fiche-reserve" onclick="closeFiche();ajouterAuPanier(' + b.id + ')">Réserver ce livre</button>'
-    : '<button class="btn-fiche-reserve" disabled>Non disponible</button>';
+    : '<button class="btn-fiche-reserve" onclick="closeFiche();ajouterAuPanier(' + b.id + ')" style="background:var(--warm);color:var(--ink);">Commander ce livre</button>';
 
   document.getElementById('ficheBody').innerHTML =
     resumeHtml +
