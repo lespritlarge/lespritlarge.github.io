@@ -19899,10 +19899,11 @@
       "genre": "Arts - Beaux livres",
       "langue": "Français",
       "prix": "50€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782203293854/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782203293854-1796806687988.png",
       "stock": 1,
       "statut": "en_stock",
-      "date_ajout": "2026-12-04"
+      "date_ajout": "2026-12-04",
+      "edite_manuellement": true
     },
     {
       "ean": "9781845299484",
@@ -27382,10 +27383,11 @@
       "genre": "Jeunesse - Albums",
       "langue": "Français",
       "prix": "19.90€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782211348942/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782211348942-1796806700553.png",
       "stock": 1,
       "statut": "en_stock",
-      "date_ajout": "2026-12-04"
+      "date_ajout": "2026-12-04",
+      "edite_manuellement": true
     },
     {
       "ean": "9782352841685",
@@ -37933,10 +37935,11 @@
       "genre": "Poche - Divers",
       "langue": "Français",
       "prix": "8€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782228942997/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782228942997-1796806778950.png",
       "stock": 1,
       "statut": "en_stock",
-      "date_ajout": "2026-12-04"
+      "date_ajout": "2026-12-04",
+      "edite_manuellement": true
     },
     {
       "ean": "9782070735365",
@@ -39689,10 +39692,11 @@
       "genre": "Arts - Divers",
       "langue": "Français",
       "prix": "100€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9783836596732/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9783836596732-1796806788721.png",
       "stock": 1,
       "statut": "en_stock",
-      "date_ajout": "2026-12-04"
+      "date_ajout": "2026-12-04",
+      "edite_manuellement": true
     },
     {
       "ean": "9791040807056",
@@ -47215,10 +47219,11 @@
       "genre": "Essais - Religions",
       "langue": "Français",
       "prix": "21€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782384331222/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782384331222-1796806797967.png",
       "stock": 1,
       "statut": "en_stock",
-      "date_ajout": "2026-12-04"
+      "date_ajout": "2026-12-04",
+      "edite_manuellement": true
     },
     {
       "ean": "9782262112882",
@@ -82489,10 +82494,11 @@
       "genre": "Jeunesse - Albums",
       "langue": "Français",
       "prix": "16.90€",
-      "couverture": "",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/3127020509843-1796806733975.png",
       "stock": 1,
       "statut": "en_stock",
-      "date_ajout": "2026-11-24"
+      "date_ajout": "2026-11-24",
+      "edite_manuellement": true
     },
     {
       "ean": "9782385271978",
@@ -93753,10 +93759,11 @@
       "genre": "Papeterie divers - Agendas cahiers",
       "langue": "Français",
       "prix": "14.90€",
-      "couverture": "",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/3760452110043-1796806755465.png",
       "stock": 2,
       "statut": "en_stock",
-      "date_ajout": "2026-11-24"
+      "date_ajout": "2026-11-24",
+      "edite_manuellement": true
     },
     {
       "ean": "3760452110050",
@@ -93771,10 +93778,11 @@
       "genre": "Papeterie divers - Agendas cahiers",
       "langue": "Français",
       "prix": "14.90€",
-      "couverture": "",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/3760452110050-1796806743432.png",
       "stock": 2,
       "statut": "en_stock",
-      "date_ajout": "2026-11-24"
+      "date_ajout": "2026-11-24",
+      "edite_manuellement": true
     },
     {
       "ean": "9782842383589",
