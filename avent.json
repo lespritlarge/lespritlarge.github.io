@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-07T11:07:17.842Z",
+  "mis_a_jour": "2026-12-09T15:00:02.504Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -99,6 +99,14 @@
       "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9791040807087-1796391059422.png",
       "citation": "Un récit médiéval fantastique au ton poétique et décalé servi par un travail graphique magnifique, tout à la plume sur du papier épais!",
       "libraire": ""
+    },
+    "13": {
+      "ean": "9791037114693",
+      "titre": "ÉCLAIRCIE",
+      "auteur": "Carys Davies",
+      "couverture": "https://couverture.geobib.fr/api/v1/9791037114693/large",
+      "citation": "Encore une île, il parait que j'aime ça les histoires qui se passent sur des îles...",
+      "libraire": "Aurélien"
     }
   }
 }
