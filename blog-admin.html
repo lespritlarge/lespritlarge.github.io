@@ -3073,10 +3073,13 @@ var VotesRoman = (function() {
   }
 
   function traiterVotesRomanCSV(rows) {
-    // rows[0] = en-tetes : Date|Nom|Email|Lieu|Commentaire|Votes|Detail points
+    // Detecter si la premiere ligne est un en-tete ou une donnee
+    // Un en-tete contient typiquement "Date" ou "Nom" ; une donnee contient une date ou un nom reel
     var votesList = [];
     var totaux = {};
-    for (var i = 1; i < rows.length; i++) {
+    var start = 0;
+    if (rows.length && rows[0][0] && /^(date|horodateur|timestamp)/i.test(rows[0][0].trim())) start = 1;
+    for (var i = start; i < rows.length; i++) {
       var r = rows[i];
       if (!r || r.length < 2) continue;
       var dateV = r[0]||'', nom = r[1]||'', email = r[2]||'', lieu = r[3]||'', comm = r[4]||'', votesF = r[5]||'', detailG = r[6]||'';
