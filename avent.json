@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-09T15:00:02.504Z",
+  "mis_a_jour": "2026-12-11T13:33:24.980Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -107,6 +107,22 @@
       "couverture": "https://couverture.geobib.fr/api/v1/9791037114693/large",
       "citation": "Encore une île, il parait que j'aime ça les histoires qui se passent sur des îles...",
       "libraire": "Aurélien"
+    },
+    "14": {
+      "ean": "9782487849082",
+      "titre": "J'AIME BIEN LE TRAIN, ON A LE TEMPS DE REGARDER",
+      "auteur": "Yann Kebbi",
+      "couverture": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1747749291i/230864671.jpg",
+      "citation": "Un beau livre lyrique et poétique pour les gens qui aiment coller leur tête sur la vitre dans un train en écoutant du Léonard Cohen...",
+      "libraire": "Aurélien"
+    },
+    "15": {
+      "ean": "9782812628016",
+      "titre": "L'ÎLE OÙ JE NE SUIS PAS MORTE",
+      "auteur": "Marie Neuser",
+      "couverture": "https://couverture.geobib.fr/api/v1/9782812628016/large",
+      "citation": "",
+      "libraire": ""
     }
   }
 }
