@@ -633,7 +633,8 @@ details[open] .rblock summary::before{transform:rotate(90deg);}
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;border-top:1px solid rgba(92,26,26,.1);padding-top:1.5rem;">
       <div style="font-family:Raleway,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wood);">Résultats & votants</div>
       <div style="display:flex;gap:.6rem;">
-        <button onclick="VotesRoman.charger()" style="background:none;border:1.5px solid rgba(92,26,26,.2);color:var(--wood);border-radius:3px;padding:.4rem .9rem;font-size:.72rem;font-weight:700;cursor:pointer;">↺ Charger votes GitHub</button>
+        <button onclick="VotesRoman.chargerSheet()" style="background:#0f9d58;color:#fff;border:none;border-radius:3px;padding:.4rem .9rem;font-size:.72rem;font-weight:700;cursor:pointer;">📊 Résultats Google Sheet</button>
+        <button onclick="VotesRoman.charger()" style="background:none;border:1.5px solid rgba(92,26,26,.2);color:var(--wood);border-radius:3px;padding:.4rem .9rem;font-size:.72rem;font-weight:700;cursor:pointer;">↺ GitHub</button>
         <button onclick="VotesRoman.ajouterVoteManuel()" style="background:none;border:1.5px solid rgba(39,174,96,.4);color:#27ae60;border-radius:3px;padding:.4rem .9rem;font-size:.72rem;font-weight:700;cursor:pointer;">➕ Saisir un vote</button>
       </div>
     </div>
@@ -740,7 +741,7 @@ function switchTab(name, el) {
     if (name === 'reservations') Reservations.charger();
     if (name === 'commentaires') Commentaires.charger();
   if (name === 'votes') Votes.chargerSheet();
-    if (name === 'votesroman') VotesRoman.charger();
+    if (name === 'votesroman') VotesRoman.chargerSheet();
     if (name === 'coups')    Coups.charger();
     if (name === 'avent')    Avent.charger();
     if (name === 'navigation') Navigation.charger();
@@ -2816,6 +2817,7 @@ var VotesRoman = (function() {
   var romans = [];
   var votes = [];
   var config = { titre: '', intro: '', ouvert: true };
+  var CSV_ROMAN = 'https://docs.google.com/spreadsheets/d/1ikkNQ2qkG1kEj6jIqZANNcwaSB-HpZWl1znfqBEzSEo/gviz/tq?tqx=out:csv&gid=0';
 
   function uid() { return 'rom' + Date.now() + Math.floor(Math.random()*1000); }
 
@@ -3010,6 +3012,130 @@ var VotesRoman = (function() {
     });
   }
 
+  function parseCSVr(txt) {
+    var rows = [], row = [], cur = '', inQ = false;
+    for (var i = 0; i < txt.length; i++) {
+      var ch = txt[i];
+      if (inQ) { if (ch === '"') { if (txt[i+1] === '"') { cur += '"'; i++; } else inQ = false; } else cur += ch; }
+      else { if (ch === '"') inQ = true; else if (ch === ',') { row.push(cur); cur = ''; } else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; } else if (ch !== '\r') cur += ch; }
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+
+  function parsePointsRoman(detailG, votesF) {
+    if (detailG) {
+      try {
+        var arr = JSON.parse(detailG);
+        if (arr && arr.length) return arr.map(function(c) {
+          return { titre: String(c.titre||'?').trim(), auteur: c.auteur||'', points: Number(c.points)||0 };
+        });
+      } catch(e) {}
+    }
+    if (!votesF) return [];
+    var res = [];
+    var rx = /([^,;\n:()]+?)\s*[:(]\s*(\d+)\s*(?:pts?|points?)?\s*\)?/gi;
+    var m;
+    while ((m = rx.exec(String(votesF))) !== null) {
+      var titre = m[1].trim().replace(/^[\s\-•]+/, '').trim();
+      var pts = Number(m[2]);
+      if (titre && pts > 0) res.push({ titre: titre, auteur: '', points: pts });
+    }
+    return res;
+  }
+
+  function chargerSheet() {
+    chargerRomans();
+    var el = document.getElementById('vrResultats');
+    if (el) el.innerHTML = '<p style="font-family:Lora,serif;font-style:italic;color:var(--soft);">⏳ Chargement depuis Google Sheet…</p>';
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', CSV_ROMAN + '&_=' + Date.now(), true);
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState !== 4) return;
+      var el2 = document.getElementById('vrResultats');
+      if (!el2) return;
+      if (xhr.status !== 200) {
+        el2.innerHTML = '<p style="color:#c0392b;">Erreur lecture Google Sheet (HTTP ' + xhr.status + '). Vérifiez que le Sheet est bien partagé ou publié sur le web.</p>';
+        return;
+      }
+      try {
+        var rows = parseCSVr(xhr.responseText);
+        traiterVotesRomanCSV(rows);
+      } catch(e) {
+        el2.innerHTML = '<p style="color:#c0392b;">Erreur : ' + e.message + '</p>';
+      }
+    };
+    xhr.onerror = function() {
+      var el2 = document.getElementById('vrResultats');
+      if (el2) el2.innerHTML = '<p style="color:#c0392b;">Impossible de joindre le Google Sheet.</p>';
+    };
+    xhr.send();
+  }
+
+  function traiterVotesRomanCSV(rows) {
+    // rows[0] = en-tetes : Date|Nom|Email|Lieu|Commentaire|Votes|Detail points
+    var votesList = [];
+    var totaux = {};
+    for (var i = 1; i < rows.length; i++) {
+      var r = rows[i];
+      if (!r || r.length < 2) continue;
+      var dateV = r[0]||'', nom = r[1]||'', email = r[2]||'', lieu = r[3]||'', comm = r[4]||'', votesF = r[5]||'', detailG = r[6]||'';
+      if (!nom && !votesF) continue;
+      var choix = parsePointsRoman(detailG, votesF);
+      votesList.push({ date: dateV, nom: nom, commentaire: comm, classement: choix.map(function(c, idx) {
+        return { rang: idx + 1, titre: c.titre, auteur: c.auteur, points: c.points };
+      })});
+      for (var j = 0; j < choix.length; j++) {
+        var cc = choix[j], t = cc.titre;
+        if (!totaux[t]) totaux[t] = { titre: t, auteur: cc.auteur, points: 0, votes: 0 };
+        totaux[t].points += cc.points;
+        totaux[t].votes += 1;
+      }
+    }
+    votes = votesList;
+    if (!votes.length) {
+      var el = document.getElementById('vrResultats');
+      if (el) el.innerHTML = '<p style="font-family:Lora,serif;font-style:italic;color:var(--soft);">Aucun vote dans le Google Sheet.</p>';
+      return;
+    }
+    renderResultatsSheet(totaux, votesList);
+  }
+
+  function renderResultatsSheet(totaux, votesList) {
+    var el = document.getElementById('vrResultats');
+    if (!el) return;
+    var classement = Object.keys(totaux).map(function(k){ return totaux[k]; }).sort(function(a,b){ return b.points - a.points; });
+
+    var html = '<div style="background:#fff;border-radius:6px;padding:1.4rem 1.6rem;margin-bottom:1.5rem;box-shadow:0 2px 12px rgba(30,10,10,.07);">';
+    html += '<div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:700;color:var(--wood-dark);margin-bottom:1rem;">🏆 Classement (' + votesList.length + ' votant' + (votesList.length>1?'s':'') + ') · Google Sheet</div>';
+    classement.forEach(function(c, i) {
+      var medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.';
+      html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(92,26,26,.06);">'
+        + '<span style="font-size:.92rem;"><strong>' + medal + '</strong> ' + c.titre + (c.auteur ? ' <span style="color:var(--soft);font-size:.8rem;">— ' + c.auteur + '</span>' : '') + '</span>'
+        + '<span style="font-family:Raleway,sans-serif;font-weight:700;color:var(--wood);">' + c.points + ' pts <span style="color:var(--soft);font-weight:400;font-size:.78rem;">(' + c.votes + ' vote' + (c.votes>1?'s':'') + ')</span></span>'
+        + '</div>';
+    });
+    html += '</div>';
+
+    // Liste des votants
+    html += '<div style="font-family:Raleway,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wood);margin-bottom:1rem;">Détail des votants</div>';
+    votesList.forEach(function(v) {
+      var classHtml = (v.classement || []).map(function(c) {
+        var badge = c.rang===1?'🥇':c.rang===2?'🥈':c.rang===3?'🥉':c.rang+'.';
+        return '<span style="display:inline-block;background:var(--cream);border-radius:3px;padding:.15rem .5rem;margin:.15rem;font-size:.8rem;">' + badge + ' ' + c.titre + ' <strong>' + c.points + 'pt' + (c.points>1?'s':'') + '</strong></span>';
+      }).join('');
+      html += '<div style="background:#fff;border-radius:6px;padding:1rem 1.3rem;margin-bottom:.8rem;box-shadow:0 2px 8px rgba(30,10,10,.05);">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem;">'
+        + '<div><strong style="font-family:Playfair Display,serif;color:var(--wood-dark);">' + (v.nom||'') + '</strong></div>'
+        + '<span style="color:var(--soft);font-size:.75rem;">' + (v.date||'') + '</span>'
+        + '</div>'
+        + '<div>' + classHtml + '</div>'
+        + (v.commentaire ? '<div style="font-family:Lora,serif;font-style:italic;font-size:.82rem;color:var(--soft);margin-top:.5rem;">&laquo; ' + v.commentaire + ' &raquo;</div>' : '')
+        + '</div>';
+    });
+    el.innerHTML = html;
+  }
+
   function charger() {
     chargerRomans();
     var el = document.getElementById('vrResultats');
@@ -3160,7 +3286,7 @@ var VotesRoman = (function() {
     });
   }
 
-  return { charger: charger, chargerRomans: chargerRomans, importerDepuisPrix: importerDepuisPrix, ajouterRoman: ajouterRoman, maj: maj, supprimerRoman: supprimerRoman, sauvegarderRomans: sauvegarderRomans, supprimerVote: supprimerVote, ajouterVoteManuel: ajouterVoteManuel, toggleOuvert: toggleOuvert, nouvelleEdition: nouvelleEdition };
+  return { charger: charger, chargerSheet: chargerSheet, chargerRomans: chargerRomans, importerDepuisPrix: importerDepuisPrix, ajouterRoman: ajouterRoman, maj: maj, supprimerRoman: supprimerRoman, sauvegarderRomans: sauvegarderRomans, supprimerVote: supprimerVote, ajouterVoteManuel: ajouterVoteManuel, toggleOuvert: toggleOuvert, nouvelleEdition: nouvelleEdition };
 })();
 
 /* ═══════════════════ NAVIGATION ═══════════════════ */
