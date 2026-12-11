@@ -35816,9 +35816,10 @@
       "genre": "Voyage - Récits",
       "langue": "Français",
       "prix": "25€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782259209434/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782259209434-1797002658078.png",
       "stock": 1,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9782259315180",
@@ -35833,9 +35834,10 @@
       "genre": "Cuisine - Essai",
       "langue": "fr",
       "prix": "26€",
-      "couverture": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1749160068i/235783114.jpg",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782259315180-1797002668641.png",
       "stock": 1,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9782259264594",
@@ -35918,10 +35920,11 @@
       "genre": "Littérature - Littérature française",
       "langue": "Français",
       "prix": "27€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782259323086/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782259323086-1797002639296.png",
       "stock": 2,
       "statut": "en_stock",
-      "date_ajout": "2026-11-24"
+      "date_ajout": "2026-11-24",
+      "edite_manuellement": true
     },
     {
       "ean": "9782259314541",
@@ -35936,10 +35939,11 @@
       "genre": "Voyage - Récits",
       "langue": "Français",
       "prix": "27€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782259314541/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782259314541-1797002649014.png",
       "stock": 1,
       "statut": "en_stock",
-      "date_ajout": "2026-11-24"
+      "date_ajout": "2026-11-24",
+      "edite_manuellement": true
     },
     {
       "ean": "9782324037283",
@@ -36022,9 +36026,10 @@
       "genre": "Voyage - Récits",
       "langue": "Français",
       "prix": "19.90€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9791091534987/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9791091534987-1797002756805.png",
       "stock": 1,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9782073149602",
@@ -36090,9 +36095,10 @@
       "genre": "Régionalisme - Divers",
       "langue": "Français",
       "prix": "12€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782846301831/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782846301831-1797002768234.png",
       "stock": 1,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9782846302920",
@@ -36141,9 +36147,10 @@
       "genre": "Mer - Divers",
       "langue": "Français",
       "prix": "15€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782846302159/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782846302159-1797002786395.png",
       "stock": 1,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9782847511161",
@@ -37641,9 +37648,10 @@
       "genre": "Essais - Sciences humaines",
       "langue": "Français",
       "prix": "39€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782382790564/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782382790564-1797002795496.png",
       "stock": 1,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9782374256139",
@@ -70750,10 +70758,11 @@
       "genre": "Littérature - Littérature étrangère",
       "langue": "Français",
       "prix": "17.90€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782268113807/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782268113807-1797002628723.png",
       "stock": 2,
       "statut": "en_stock",
-      "date_ajout": "2026-12-04"
+      "date_ajout": "2026-12-04",
+      "edite_manuellement": true
     },
     {
       "ean": "9791037516800",
@@ -213187,9 +213196,10 @@
       "genre": "",
       "langue": "fr",
       "prix": "",
-      "couverture": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1760064470i/242584536.jpg",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782259314527-1797002804934.png",
       "stock": 0,
-      "statut": "a_commander"
+      "statut": "a_commander",
+      "edite_manuellement": true
     },
     {
       "ean": "9782213621166",
