@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-11T15:19:39.552Z",
+  "mis_a_jour": "2026-12-11T15:19:53.671Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -138,6 +138,14 @@
       "auteur": "Mory Sacko",
       "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9781837291595-1793368550768.png",
       "citation": "Miam!",
+      "libraire": ""
+    },
+    "22": {
+      "ean": "9782356394491",
+      "titre": "IRAN IMMORTEL - LE NOUVEAU LIVRE DES ROIS",
+      "auteur": "Kares LE ROY",
+      "couverture": "https://couverture.geobib.fr/api/v1/9782356394491/large",
+      "citation": "Magnifique!",
       "libraire": ""
     }
   }
