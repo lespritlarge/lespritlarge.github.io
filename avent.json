@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-11T14:02:35.497Z",
+  "mis_a_jour": "2026-12-11T15:19:39.552Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -123,6 +123,22 @@
       "couverture": "https://couverture.geobib.fr/api/v1/9782812628016/large",
       "citation": "Moi aussi j'apprécie les iles : ce roman noir se passe sur une île des Hebrides, il y est question de famille, de maison de famille et de secrets de famille.",
       "libraire": "Nadine"
+    },
+    "16": {
+      "ean": "9791037048998",
+      "titre": "CUISINER, C'EST RACONTER",
+      "auteur": "Denieuil Pierre-Noël",
+      "couverture": "https://couverture.geobib.fr/api/v1/9791037048998/large",
+      "citation": "Histoire des gestes de table !",
+      "libraire": ""
+    },
+    "19": {
+      "ean": "9781837291595",
+      "titre": "MORY SACKO : CUISINIER",
+      "auteur": "Mory Sacko",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9781837291595-1793368550768.png",
+      "citation": "Miam!",
+      "libraire": ""
     }
   }
 }
