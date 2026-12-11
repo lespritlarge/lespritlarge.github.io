@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-11T15:21:03.791Z",
+  "mis_a_jour": "2026-12-11T15:23:24.927Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -132,6 +132,14 @@
       "citation": "Histoire des gestes de table !",
       "libraire": ""
     },
+    "18": {
+      "ean": "9782017251071",
+      "titre": "LE PASSAGE",
+      "auteur": "Mathieu Persan",
+      "couverture": "https://couverture.geobib.fr/api/v1/9782017251071/large",
+      "citation": "",
+      "libraire": ""
+    },
     "19": {
       "ean": "9781837291595",
       "titre": "MORY SACKO : CUISINIER",
@@ -148,12 +156,36 @@
       "citation": "Carnet de voyage d'un aquarelliste au japon..",
       "libraire": ""
     },
+    "21": {
+      "ean": "9791091534987",
+      "titre": "DICTIONNAIRE DES IDÉES REÇUES SUR LE VOYAGE",
+      "auteur": "Vincent Noyoux",
+      "couverture": "https://couverture.geobib.fr/api/v1/9791091534987/large",
+      "citation": "Voyage voyage",
+      "libraire": ""
+    },
     "22": {
       "ean": "9782356394491",
       "titre": "IRAN IMMORTEL - LE NOUVEAU LIVRE DES ROIS",
       "auteur": "Kares LE ROY",
       "couverture": "https://couverture.geobib.fr/api/v1/9782356394491/large",
       "citation": "Magnifique!",
+      "libraire": ""
+    },
+    "23": {
+      "ean": "9782810206087",
+      "titre": "LES ENFANTS PERDUS",
+      "auteur": "Neyef",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782810206087-1793281234545.png",
+      "citation": "Magnifique, violent et tendre, une claque!",
+      "libraire": ""
+    },
+    "24": {
+      "ean": "9782707358233",
+      "titre": "DE L'AUTRE CÔTÉ DU LAC",
+      "auteur": "Sylvain Prudhomme",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782707358233-1791366752217.png",
+      "citation": "Notre plus beau coup de cœur de l'année.",
       "libraire": ""
     }
   }
