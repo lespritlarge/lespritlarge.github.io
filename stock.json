@@ -57255,9 +57255,10 @@
       "genre": "Voyage - Récits",
       "langue": "Français",
       "prix": "17€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9791037517838/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9791037517838-1797002481421.png",
       "stock": 1,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9782356394491",
@@ -57272,9 +57273,10 @@
       "genre": "Voyage - Récits",
       "langue": "Français",
       "prix": "39.90€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782356394491/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782356394491-1797002470716.png",
       "stock": 1,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9782362295843",
@@ -126719,9 +126721,10 @@
       "genre": "BD - Jeunesse",
       "langue": "fr",
       "prix": "19.90€",
-      "couverture": "https://books.google.com/books/content?id=lUOy0AEACAAJ&printsec=frontcover&img=1&zoom=0&source=gbs_api",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782075194549-1797002435284.png",
       "stock": 1,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9782073049629",
@@ -155364,10 +155367,11 @@
       "genre": "BD - Adultes",
       "langue": "Français",
       "prix": "25.95€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782413084822/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782413084822-1797002424513.png",
       "stock": 1,
       "statut": "en_stock",
-      "date_ajout": "2026-12-04"
+      "date_ajout": "2026-12-04",
+      "edite_manuellement": true
     },
     {
       "ean": "9782095064426",
@@ -270090,13 +270094,14 @@
       "annee": "2026",
       "date_parution": "2026",
       "pages": "188",
-      "resume": "PrésentationLe destin bouleversant d'une mère iranienne qui a transformé la douleur en combat et l'amour en résistance. Malgré la chape de plomb qui pèse sur l'Iran, la voix de Fatemeh Eslami n'a jamais faibli. Cette voix résiliente incarne le cri de milliers de mères qui, depuis des décennies, portent avec un courage inouï le lourd fardeau de la résistance. De Gorgan aux fosses communes de Khavaran, de l'ombre sinistre des prisons de Khomeiny aux tribunes de la justice internationale, ce récit ",
+      "resume": "PrésentationLe destin bouleversant d'une mère iranienne qui a transformé la douleur en combat et l'amour en résistance. Malgré la chape de plomb qui pèse sur l'Iran, la voix de Fatemeh Eslami n'a jamais faibli. Cette voix résiliente incarne le cri de milliers de mères qui, depuis des décennies, portent avec un courage inouï le lourd fardeau de la résistance. De Gorgan aux fosses communes de Khavaran, de l'ombre sinistre des prisons de Khomeiny aux tribunes de la justice internationale, ce récit",
       "genre": "",
       "langue": "Français",
       "prix": "",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782369563761/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782369563761-1797002497264.png",
       "stock": 0,
-      "statut": "a_commander"
+      "statut": "a_commander",
+      "edite_manuellement": true
     },
     {
       "ean": "9782253249658",
