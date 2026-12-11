@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-11T13:36:42.692Z",
+  "mis_a_jour": "2026-12-11T14:02:35.497Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -115,6 +115,14 @@
       "couverture": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1747749291i/230864671.jpg",
       "citation": "Un livre pour les gens qui aiment coller leur têtes aux vitres en écoutant du Léonard Cohen...",
       "libraire": "Aurélien"
+    },
+    "15": {
+      "ean": "9782812628016",
+      "titre": "L'ÎLE OÙ JE NE SUIS PAS MORTE",
+      "auteur": "Marie Neuser",
+      "couverture": "https://couverture.geobib.fr/api/v1/9782812628016/large",
+      "citation": "Moi aussi j'apprécie les iles : ce roman noir se passe sur une île des Hebrides, il y est question de famille, de maison de famille et de secrets de famille.",
+      "libraire": "Nadine"
     }
   }
 }
