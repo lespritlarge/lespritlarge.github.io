@@ -171595,9 +171595,10 @@
       "genre": "Voyage - Beaux livres",
       "langue": "Français",
       "prix": "29.90€",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782356394415/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782356394415-1797002829484.png",
       "stock": 2,
-      "statut": "en_stock"
+      "statut": "en_stock",
+      "edite_manuellement": true
     },
     {
       "ean": "9782895409137",
