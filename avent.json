@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-11T15:29:08.439Z",
+  "mis_a_jour": "2026-12-11T16:19:17.461Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -137,8 +137,8 @@
       "titre": "LE PASSAGE",
       "auteur": "Mathieu Persan",
       "couverture": "https://couverture.geobib.fr/api/v1/9782017251071/large",
-      "citation": "",
-      "libraire": ""
+      "citation": "Une claque, un livre illustré à deux voix qui nous parlent d'un sujet difficile, mais c'est tellement beau tant par le dessin que par les mots. ",
+      "libraire": "Nadine"
     },
     "19": {
       "ean": "9781837291595",
