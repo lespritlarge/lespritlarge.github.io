@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-11T16:19:17.461Z",
+  "mis_a_jour": "2026-12-11T16:26:07.109Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -131,6 +131,14 @@
       "couverture": "https://couverture.geobib.fr/api/v1/9791037048998/large",
       "citation": "Histoire des gestes de table !",
       "libraire": ""
+    },
+    "17": {
+      "ean": "9791036378287",
+      "titre": "LA MAISON À LA PETITE PORTE ROUGE",
+      "auteur": "Grace Easton",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9791036378287-1793280254890.png",
+      "citation": "Un joli album à partir de 4 ans, quand une tempête de neige détruit la maison de souriceau....",
+      "libraire": "Nadine"
     },
     "18": {
       "ean": "9782017251071",
