@@ -1,5 +1,5 @@
 {
-  "mis_a_jour": "2026-11-27T17:01:30.267Z",
+  "mis_a_jour": "2026-12-18T18:39:20.916Z",
   "coups": [
     {
       "ean": "9791040806493",
@@ -274,6 +274,15 @@
       "citation": "Une bd fantastique qui sait nous emmener en quelques (magnifiques) pages dans ce monde imaginaire!",
       "libraire": "Aurélien",
       "categorie": "BD"
+    },
+    {
+      "ean": "9782375024324",
+      "titre": "11H02, LE VENT SE LÈVE",
+      "auteur": "Bertrand Sacha",
+      "couverture": "https://couverture.geobib.fr/api/v1/9782375024324/large",
+      "citation": "Une femme seule et la désolation, et puis un enfant sauvage. \nIl est 11h02 depuis longtemps.",
+      "libraire": "Aurélien",
+      "categorie": "Littérature"
     }
   ]
 }
