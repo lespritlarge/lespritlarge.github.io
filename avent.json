@@ -2,7 +2,7 @@
   "actif": true,
   "annee": 2026,
   "libraire_defaut": "",
-  "mis_a_jour": "2026-12-11T16:26:07.109Z",
+  "mis_a_jour": "2026-12-22T14:49:52.732Z",
   "jours": {
     "1": {
       "ean": "9782808211604",
@@ -160,7 +160,7 @@
       "ean": "9782356394415",
       "titre": "SOUS LES FEUTRES / A WORLD OF HOUSES",
       "auteur": "Albert KIEFER, Housesketcher",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782356394415/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782356394415-1797002829484.png",
       "citation": "Carnet de voyage d'un aquarelliste au japon..",
       "libraire": ""
     },
@@ -168,7 +168,7 @@
       "ean": "9791091534987",
       "titre": "DICTIONNAIRE DES IDÉES REÇUES SUR LE VOYAGE",
       "auteur": "Vincent Noyoux",
-      "couverture": "https://couverture.geobib.fr/api/v1/9791091534987/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9791091534987-1797002756805.png",
       "citation": "Voyage voyage",
       "libraire": ""
     },
@@ -176,7 +176,7 @@
       "ean": "9782356394491",
       "titre": "IRAN IMMORTEL - LE NOUVEAU LIVRE DES ROIS",
       "auteur": "Kares LE ROY",
-      "couverture": "https://couverture.geobib.fr/api/v1/9782356394491/large",
+      "couverture": "https://raw.githubusercontent.com/lespritlarge/lespritlarge.github.io/main/images/catalogue/9782356394491-1797002470716.png",
       "citation": "Magnifique!",
       "libraire": ""
     },
