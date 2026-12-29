@@ -1,5 +1,5 @@
 {
-  "mis_a_jour": "2026-12-07T12:44:19.040Z",
+  "mis_a_jour": "2026-12-29T09:31:40.812Z",
   "evenements": [
     {
       "titre": "Rencontre autour de la musique irlandaise",
@@ -788,6 +788,19 @@
       "date": "2027-01-13",
       "recurrent": true,
       "groupe_id": "mw51s1y0_g"
+    },
+    {
+      "titre": "LANCEMENT PRIX PREMIERE VAGUE",
+      "time": "18h30",
+      "type": "Autre",
+      "lieu": "Librairie L'Esprit Large",
+      "desc": "Le prix première vague revient avec 6 nouvelles bandes dessinées à départager ! Venez découvrir ou redécouvrir le prix à sa soirée de lancement !",
+      "affiche": "images/evenements/affiche1798536697259.png",
+      "special": true,
+      "fermeture": false,
+      "id": "1798536700812",
+      "date": "2027-01-19",
+      "recurrent": false
     },
     {
       "titre": "Lectures d'Adel",
